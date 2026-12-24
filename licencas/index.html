@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open data used by Chama</title>
+<link rel="canonical" href="https://marcwk123.github.io/chama-legal/licencas/">
+<style>hr { border: 0; border-top: 1px solid; opacity: 0.2; margin: 40px 0; }</style>
+<style>
+:root { color-scheme: light dark; --text: #1c1b22; --muted: #5d5a66; --bg: #ffffff; --line: #e4e1ea; --link: #b4400b; --head: #f6f4f8; }
+@media (prefers-color-scheme: dark) { :root { --text: #ecebf0; --muted: #a9a6b3; --bg: #11131b; --line: #2c2f3b; --link: #ff8a4c; --head: #1a1d27; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Hiragino Sans", "PingFang SC", sans-serif; }
+header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; padding-top: 20px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; }
+nav a[aria-current] { color: var(--text); font-weight: 600; text-decoration: none; }
+main { padding-top: 8px; padding-bottom: 32px; }
+h1 { font-size: 28px; line-height: 1.25; margin: 24px 0 8px; }
+h2 { font-size: 20px; margin: 32px 0 8px; }
+a { color: var(--link); }
+.table { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: start; vertical-align: top; }
+th { background: var(--head); }
+footer { border-top: 1px solid var(--line); padding-top: 16px; padding-bottom: 40px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 16px; }
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="../">Chama</a>
+<nav aria-label="Language">
+<a href="#en" lang="en">English</a>
+<a href="#pt" lang="pt-BR">Português</a>
+</nav>
+</header>
+<main>
+<section id="en" lang="en">
+<h1>Open data used by Chama</h1>
+<p>Chama is a language-learning app. To check the characters a learner writes with a finger, it uses stroke data made by other people and released under open licenses. This page credits them and gives anyone a copy of the files, exactly as the app uses them.</p>
+<h2>Chinese strokes</h2>
+<ul>
+<li><strong>Source:</strong> <a href="https://github.com/chanind/hanzi-writer-data">hanzi-writer-data 2.0.1</a>, made from <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, which took the characters from fonts by Arphic Technology Co., Ltd. (1999).</li>
+<li><strong>License:</strong> Arphic Public License (<a href="ARPHICPL.TXT">full text</a>).</li>
+<li><strong>What we changed, in December 2026:</strong> we kept only the characters that the app's words use, and only the center line of each stroke, moved to a 109 × 109 grid with rounded numbers.</li>
+<li><strong>File:</strong> <a href="chinese-strokes.txt">chinese-strokes.txt</a></li>
+</ul>
+<p>Anyone may copy, change and share this file under the terms of the same license. It comes with no warranty.</p>
+<h2>Japanese strokes</h2>
+<ul>
+<li><strong>Source:</strong> <a href="https://kanjivg.tagaini.net">KanjiVG</a>, by Ulrich Apel (release r20260714).</li>
+<li><strong>License:</strong> <a href="https://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</a>.</li>
+<li><strong>What we changed, in December 2026:</strong> we kept only the characters that the app uses, and only the path of each stroke. In the first file, the numbers are also rounded.</li>
+<li><strong>Files:</strong> <a href="japanese-strokes.txt">japanese-strokes.txt</a> (the characters of the app's words) and <a href="japanese-kana-strokes.txt">japanese-kana-strokes.txt</a> (the kana lessons)</li>
+</ul>
+<p>Anyone may copy, change and share these files under the same license, with credit to KanjiVG and Ulrich Apel.</p>
+</section>
+<hr>
+<section id="pt" lang="pt-BR">
+<h1>Dados abertos usados pelo Chama</h1>
+<p>O Chama é um app para aprender idiomas. Para conferir os caracteres escritos com o dedo, ele usa dados de traços feitos por outras pessoas e publicados com licenças abertas. Esta página dá o crédito a elas e oferece a qualquer pessoa uma cópia dos arquivos, exatamente como o app os usa.</p>
+<h2>Traços do chinês</h2>
+<ul>
+<li><strong>Fonte:</strong> <a href="https://github.com/chanind/hanzi-writer-data">hanzi-writer-data 2.0.1</a>, feito a partir do <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, que tirou os caracteres de fontes da Arphic Technology Co., Ltd. (1999).</li>
+<li><strong>Licença:</strong> Arphic Public License (<a href="ARPHICPL.TXT">texto completo, em inglês</a>).</li>
+<li><strong>O que mudamos, em dezembro de 2026:</strong> ficaram só os caracteres que as palavras do app usam, e só a linha central de cada traço, passada para uma grade de 109 × 109 com os números arredondados.</li>
+<li><strong>Arquivo:</strong> <a href="chinese-strokes.txt">chinese-strokes.txt</a></li>
+</ul>
+<p>Qualquer pessoa pode copiar, modificar e compartilhar este arquivo nos termos da mesma licença. Ele não tem garantia.</p>
+<h2>Traços do japonês</h2>
+<ul>
+<li><strong>Fonte:</strong> <a href="https://kanjivg.tagaini.net">KanjiVG</a>, de Ulrich Apel (versão r20260714).</li>
+<li><strong>Licença:</strong> <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR">Creative Commons Atribuição-CompartilhaIgual 3.0</a>.</li>
+<li><strong>O que mudamos, em dezembro de 2026:</strong> ficaram só os caracteres que o app usa, e só o desenho de cada traço. No primeiro arquivo, os números também estão arredondados.</li>
+<li><strong>Arquivos:</strong> <a href="japanese-strokes.txt">japanese-strokes.txt</a> (os caracteres das palavras do app) e <a href="japanese-kana-strokes.txt">japanese-kana-strokes.txt</a> (as lições de kana)</li>
+</ul>
+<p>Qualquer pessoa pode copiar, modificar e compartilhar estes arquivos com a mesma licença, dando crédito ao KanjiVG e a Ulrich Apel.</p>
+</section>
+</main>
+</body>
+</html>
