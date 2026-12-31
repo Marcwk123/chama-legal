@@ -1,0 +1,236 @@
+/* The site's look: the app's night in the dark theme, and its dawn in the light one (src/global.css). */
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(fonts/poppins-regular.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(fonts/poppins-semibold.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(fonts/poppins-bold.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --bg: #fbf7f0; --card: #ffffff; --tint: #fff1e0; --line: #e3d9cb;
+  --text: #11131b; --body: #3f4252; --muted: #5f6275;
+  --link: #a04608; --accent: #ff8a24; --on-accent: #1d0f04;
+  --right: #187a50; --wrong: #c62f3b;
+  --sky-top: #fff4e4; --sky: linear-gradient(#fff4e4, #ffe6cc 45%, #ffd3a0); --hill-lit: #f7d3a6; --rim: #ff8a24;
+  --glow: radial-gradient(closest-side, #fff6d6, #ffe59a 40%, #ffd36a 62%, #ffce6e80 63%, #ffce6e00);
+  --stars: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0e1b; --card: #171a2c; --tint: #22253c; --line: #2d324d;
+    --text: #f7f7fc; --body: #c5c8d6; --muted: #a1a5b8;
+    --link: #ffa95c; --accent: #ff8a24; --on-accent: #1d0f04;
+    --right: #39c98a; --wrong: #ff7a86;
+    --sky-top: #141a47; --sky: linear-gradient(#141a47, #232c68 55%, #3a3f7c); --hill-lit: #171c3b; --rim: #ffb23f;
+    --glow: radial-gradient(closest-side, #ffa72661, #ff6a1a2e 50%, #ff6a1a00);
+    --stars: block;
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 16px/1.6 Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Hiragino Sans", "PingFang SC", sans-serif; overflow-x: clip; }
+/* Named one by one: left to itself, Windows picks a thin font for these. */
+:lang(ja) { font-family: Poppins, "Hiragino Sans", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
+:lang(zh) { font-family: Poppins, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+:lang(ko) { font-family: Poppins, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; word-break: keep-all; }
+:lang(hi) { font-family: Poppins, "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", sans-serif; }
+:lang(ar) { font-family: Poppins, "Geeza Pro", "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif; }
+h1, h2, h3, strong, summary { color: var(--text); }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
+:is(:lang(hi), :lang(ar)) :is(h1, h2, h3) { line-height: 1.4; }
+a { color: var(--link); }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1160px; margin-inline: auto; padding-inline: max(20px, 4vw); }
+
+/* Header and footer */
+.top { position: relative; z-index: 4; background: var(--sky-top); }
+/* On the home page the sky goes up behind the header (68px tall), so the Chama's light isn't cut there. */
+.top:has(+ main > .hero) { background: none; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding-block: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.top nav a[aria-current] { font-weight: 600; }
+.menu { position: relative; }
+.menu summary { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; cursor: pointer; list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.menu[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.menu div { position: absolute; inset-inline-end: 0; top: 100%; display: grid; grid-template-columns: repeat(2, max-content); padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 12px 32px #0003; }
+.menu div a { padding-inline: 14px; border-radius: 10px; }
+.menu div a[aria-current] { background: var(--tint); }
+.foot { border-top: 1px solid var(--line); font-size: 15px; }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 0 24px; padding-block: 20px 36px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+
+/* The first screen: the Chama reading on its hill */
+.hero { margin-top: -68px; --hill: clamp(120px, 15vw, 220px); --size: clamp(250px, 32vw, 410px); --x: calc(50% + min(28vw, 360px)); --crest: .2; min-height: calc(var(--hill) + var(--size) * .96 + 68px); position: relative; background: var(--sky); overflow: clip; }
+.hero .text { position: relative; z-index: 3; padding-block: calc(68px + clamp(28px, 6vw, 88px)) calc(var(--hill) + 40px); }
+.hero h1 { max-width: min(11em, 52vw); margin: 0 0 16px; font-size: clamp(34px, 5vw, 58px); line-height: 1.08; }
+:is(:lang(ja), :lang(zh), :lang(ko)) .hero h1 { line-height: 1.25; }
+:is(:lang(hi), :lang(ar)) .hero h1 { line-height: 1.35; }
+.hero p { max-width: min(27em, 50vw); margin: 0 0 28px; font-size: 18px; color: var(--text); text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; max-width: min(480px, 50vw); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border: 0; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+.button:hover { filter: brightness(1.06); }
+.store { font-weight: 600; color: var(--text); }
+.hill { position: absolute; z-index: 1; inset: auto 0 -1px; width: 100%; height: var(--hill); }
+.hill.narrow { display: none; }
+.hill .rim { fill: none; stroke: var(--rim); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.hill .rim.soft { stroke-width: 8; opacity: .28; }
+.chama { position: absolute; left: var(--x); bottom: calc(var(--hill) * (1 - var(--crest)) - var(--size) * .075); width: var(--size); height: var(--size); transform: translateX(-47.5%); pointer-events: none; }
+.chama.behind { z-index: 0; }
+.chama.front { z-index: 2; }
+.glow { position: absolute; inset: -22%; background: var(--glow); }
+/* Read from the right, the text goes there, and the hill and the Chama to the other side. */
+[dir="rtl"] .hero { --x: calc(50% - min(28vw, 360px)); }
+[dir="rtl"] .hill.wide { transform: scaleX(-1); }
+.star { display: var(--stars); position: absolute; fill: #ffc83d; }
+
+/* Sections */
+.section { padding-block: clamp(30px, 4vw, 56px); }
+.section h2 { margin: 0 0 12px; font-size: clamp(27px, 3.4vw, 40px); }
+.lead { max-width: 38em; margin: 0 0 24px; font-size: 17px; }
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; }
+
+/* The reading demo */
+.languages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.languages button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font-size: 15px; text-align: start; }
+.languages button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--tint); font-weight: 600; }
+.languages small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.languages img { width: 24px; height: 24px; border-radius: 50%; flex: none; }
+.aids { margin-top: 24px; }
+.small { margin: 0; font-size: 14px; color: var(--muted); }
+.reader { overflow: hidden; }
+.book { display: flex; align-items: center; gap: 14px; padding: 16px 22px; }
+.book img { width: 48px; border-radius: 8px; }
+.book b { display: block; color: var(--text); font-weight: 600; line-height: 1.35; }
+.book span { font-size: 14px; color: var(--muted); }
+.sentence { min-height: 5.6em; margin: 0; padding: 12px 22px; background: var(--tint); color: var(--text); font-size: 15px; }
+.sentence small { display: block; color: var(--muted); font-size: 13px; }
+.pages { padding: 18px 22px; }
+.page { margin: 0; color: var(--text); font-size: 20px; line-height: 2.1; }
+.page.aided { line-height: 2.6; }
+.page span { white-space: nowrap; }
+.page button { margin: 0 -3px; padding: 1px 3px; border: 0; border-radius: 7px; background: none; line-height: 1.4; }
+.page button:hover { background: var(--tint); }
+.page button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+/* The reading over its word, drawn here rather than by <ruby>: that one spreads a word shorter than its
+   reading, and Arabic's last vowel leaves its letter. The word is the last line, so it sits on the text's. */
+.page .read { display: inline-block; text-align: center; }
+.page:lang(ar) { line-height: 3; }
+.page:lang(ar) small { padding-bottom: 6px; }
+.page small { display: block; padding-inline: 4px; font-size: 11px; line-height: 1.2; color: var(--muted); }
+.page button[aria-pressed="true"] small { color: inherit; }
+.word { min-height: 8.4em; padding: 16px 22px 20px; border-top: 1px solid var(--line); }
+.word p { margin: 0; }
+.word .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 14px; color: var(--muted); }
+.word .head b { font-size: 22px; font-weight: 700; color: var(--text); }
+.word .meaning { font-size: 18px; font-weight: 600; color: var(--link); }
+.word .note { font-size: 15px; }
+
+/* The shelf */
+.levels { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 24px; padding: 0; list-style: none; }
+.levels b { color: var(--text); font-weight: 600; }
+.shelf { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 18px; margin: 0; padding: 0; list-style: none; }
+.shelf img { width: 100%; aspect-ratio: 7 / 10; object-fit: cover; border-radius: 14px; margin-bottom: 10px; }
+.shelf b { display: block; color: var(--text); font-weight: 600; font-size: 15px; line-height: 1.35; }
+.shelf span { font-size: 14px; color: var(--muted); }
+
+/* Practice */
+.exercise { padding: 24px; }
+.exercise h3 { margin: 0 0 14px; font-size: 18px; }
+.exercise .phrase { margin: 0 0 4px; font-size: 22px; line-height: 1.5; color: var(--text); }
+.gap { display: inline-block; min-width: 3.4em; border-bottom: 3px solid var(--accent); text-align: center; font-weight: 600; line-height: 1.3; }
+.options { display: grid; gap: 10px; margin: 20px 0 14px; }
+.options button { min-height: 52px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); text-align: start; font-size: 17px; }
+.options button:hover { border-color: var(--accent); }
+.options .is-right { border-color: var(--right); box-shadow: inset 0 0 0 1px var(--right); }
+.options .is-wrong { border-color: var(--wrong); box-shadow: inset 0 0 0 1px var(--wrong); }
+.answer { min-height: 3.2em; margin: 0; color: var(--text); }
+.points { display: grid; gap: 22px; margin: 0; }
+.points dt { color: var(--text); font-weight: 600; font-size: 18px; }
+.points dd { margin: 2px 0 0; }
+
+/* The last band */
+.closing { background: var(--sky); }
+.closing .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 40px; padding-block: clamp(32px, 5vw, 60px); }
+.closing h2 { margin: 0 0 10px; font-size: clamp(27px, 3.4vw, 40px); }
+.closing p { max-width: 34em; margin: 0 0 14px; font-size: 17px; color: var(--text); }
+.closing .store { margin: 0; }
+.closing img { width: 200px; }
+
+/* Help */
+.help { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 24px 56px; align-items: start; padding-block: 16px 72px; }
+.help h1 { margin: 16px 0 8px; font-size: clamp(32px, 4.4vw, 46px); }
+.help h2 { margin: 36px 0 8px; font-size: 22px; }
+.help details { border-top: 1px solid var(--line); }
+.help details:last-of-type { border-bottom: 1px solid var(--line); }
+.help summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 10px 0; font-weight: 600; font-size: 17px; line-height: 1.4; cursor: pointer; list-style: none; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-inline-end: 6px; border: solid var(--link); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.help details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.help details > div { padding-bottom: 18px; }
+.help details p, .help details ol { max-width: 40em; margin: 0 0 12px; }
+.help ol { padding-inline-start: 1.4em; }
+.contact { position: sticky; top: 20px; margin-top: 20px; padding: 22px 24px 26px; }
+.contact img { width: 120px; margin: -6px auto 6px; }
+.contact h2 { margin: 0 0 8px; }
+.contact p { margin: 0 0 16px; }
+.contact .button { width: 100%; }
+.contact .address { margin: 14px 0 0; text-align: center; font-size: 15px; overflow-wrap: anywhere; }
+
+/* The legal pages and the licenses */
+.doc { max-width: 800px; padding-block: 8px 40px; }
+.doc h1 { margin: 24px 0 8px; font-size: 30px; }
+.doc h2 { margin: 32px 0 8px; font-size: 21px; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.table { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: start; vertical-align: top; }
+th { background: var(--tint); color: var(--text); }
+
+@media (max-width: 350px) {
+  .top { font-size: 15px; }
+  .brand { gap: 6px; font-size: 17px; }
+  .brand img { width: 30px; height: 30px; }
+}
+@media (min-width: 1500px) { .hero { --crest: .235; } }
+@media (max-width: 960px) {
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .help { grid-template-columns: minmax(0, 1fr); }
+  .contact { position: static; }
+  .exercise { order: 1; }
+}
+@media (max-width: 640px) {
+  .hero { --hill: 120px; --size: 270px; --x: 48%; --crest: .225; }
+  .hero h1, .hero p, .actions { max-width: none; }
+  .hero h1 { font-size: clamp(29px, 8.7vw, 40px); }
+  .hero .text { padding-bottom: calc(var(--hill) + var(--size)); }
+  [dir="rtl"] .hero { --x: 48%; }
+  .hill.wide { display: none; }
+  .hill.narrow { display: block; }
+  /* The menu opens from the edge of the screen, wherever its button is. */
+  .top .wrap { position: relative; column-gap: 12px; }
+  .menu { position: static; }
+  .menu div { inset-inline-end: max(20px, 4vw); }
+  .top nav { column-gap: 14px; }
+  .top nav .extra { display: none; }
+  .languages { display: flex; overflow-x: auto; margin-inline: calc(-1 * max(20px, 4vw)); padding: 3px max(20px, 4vw) 8px; }
+  .languages button { flex: none; padding-inline: 12px 16px; }
+  .shelf { display: flex; gap: 14px; overflow-x: auto; margin-inline: calc(-1 * max(20px, 4vw)); padding: 0 max(20px, 4vw) 10px; scroll-snap-type: x proximity; scroll-padding-inline: 20px; }
+  .shelf li { flex: 0 0 150px; scroll-snap-align: start; }
+  .closing .wrap { grid-template-columns: minmax(0, 1fr); }
+  .closing img { width: 160px; margin-inline: auto; order: -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glow { animation: flicker 2.6s ease-in-out infinite alternate; }
+  @keyframes flicker { from { opacity: .84; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
