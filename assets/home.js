@@ -67,6 +67,8 @@
     /** What the balloon says of a word. */
     const PARTS = ["meaning", "kind", "note"];
     let open = null;
+    /** The open word was only passed over by the mouse: its balloon closes when the mouse leaves. */
+    let hovered = false;
     let calm;
 
     const react = (name) => {
@@ -79,6 +81,7 @@
       if (!open) return;
       open.setAttribute("aria-pressed", "false");
       open = null;
+      hovered = false;
       balloon.classList.remove("is-open");
       for (const name of PARTS) part(name).textContent = "";
     };
@@ -153,9 +156,33 @@
       const word = event.target.closest(".page button");
       if (!word) return;
       clearTimeout(example);
-      if (word === open && word.classList.contains("is-known")) return close();
+      if (word === open && !hovered && word.classList.contains("is-known")) return close();
       if (word !== open) show(word);
+      hovered = false;
       learn(word);
+    });
+
+    // The mouse opens the word it rests on, and closes it on the way out; a tapped one stays. The short waits keep the balloon
+    // from blinking while the mouse only crosses the text, or goes from a word to the next.
+    let under = null;
+    let passing;
+    const rest = (word) => {
+      if (word === under) return;
+      under = word;
+      clearTimeout(passing);
+      passing = setTimeout(() => {
+        if (!word) return hovered && close();
+        clearTimeout(example);
+        if (word === open && word.classList.contains("is-known")) return;
+        if (word !== open) show(word);
+        hovered = true;
+      }, word ? 70 : 160);
+    };
+    reading.addEventListener("pointerover", (event) => {
+      if (event.pointerType === "mouse") rest(event.target.closest(".page button"));
+    });
+    reading.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") rest(null);
     });
     document.addEventListener("click", (event) => {
       if (!event.target.closest(".page button")) close();
