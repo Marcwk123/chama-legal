@@ -9,10 +9,20 @@
   --text: #11131b; --body: #3f4252; --muted: #5f6275;
   --link: #a04608; --accent: #ff8a24; --on-accent: #1d0f04;
   --right: #187a50; --wrong: #c62f3b; --spark: #e0560a; --node: #e9a928; --node-edge: #a56a07;
-  --chip: #ffffff9e; --chip-on: #ffffff; --screen: #fbf7f0; --bezel: #2a2320; --shadow: 0 16px 36px #6b3a1029;
+  --chip: #ffffff9e; --chip-on: #ffffff; --screen: #fbf7f0; --shadow: 0 16px 36px #6b3a1029;
   --sky-top: #fff4e4; --sky: linear-gradient(#fff4e4, #ffe6cc 45%, #ffd3a0); --hill-lit: #f7d3a6; --rim: #ff8a24;
-  --glow: radial-gradient(closest-side, #fff6d6, #ffe59a 40%, #ffd36a 62%, #ffce6e80 63%, #ffce6e00);
-  --stars: none; --header: 4.25rem;
+  --far: #fcc68b; --far-foot: #f9d7ac; --woods: #eeb277; --firelight: #ffffff73; --shade: #8a4a1a52;
+  /* What only the day has, and only the night. */
+  --day: block; --night: none;
+  --dots: #11131b57;
+  --board-top: #f0b06a; --board: linear-gradient(#dc8f45, #b8692a); --board-foot: #93501d; --page-edge: #d8c7ad; --lift: 0 10px 18px -6px #6b3a1059;
+  /* The app's color for each level. */
+  --beginner: #187a50; --basic: #2563c9; --intermediate: #6d3fd0; --advanced: #c2500c;
+  --stone: #cdd0dc; --stone-side: #9a9eb4; --stone-text: #5f6275;
+  --edge: linear-gradient(100deg, #6a5c54, #2a2320 12% 88%, #574a43); --edge-rim: #a08c80; --lamp: radial-gradient(closest-side, #ffb35a75, #ffb35a2b 55%, #ffb35a00);
+  --tile: #fff1e0; --tile-line: #f0cfa6;
+  /* The page's ground, also where a section has another. */
+  --page: var(--bg); --header: 4.25rem;
   --pad: max(1.25rem, 4vw, env(safe-area-inset-left), env(safe-area-inset-right));
   --out: cubic-bezier(.3, .7, .2, 1);
 }
@@ -22,10 +32,17 @@
     --text: #f7f7fc; --body: #c5c8d6; --muted: #a1a5b8;
     --link: #ffa95c; --accent: #ff8a24; --on-accent: #1d0f04;
     --right: #39c98a; --wrong: #ff7a86; --spark: #ffc83d; --node: #ffc83d; --node-edge: #c98f12;
-    --chip: #ffffff17; --chip-on: #ff8a2438; --screen: #11131b; --bezel: #2b2f48; --shadow: 0 16px 36px #0007;
+    --chip: #ffffff17; --chip-on: #ff8a2438; --screen: #11131b; --shadow: 0 16px 36px #0007;
     --sky-top: #0e0e12; --sky: linear-gradient(#0e0e12, #191b2a 34%, #2a1a2c 84%); --hill-lit: #2a1b22; --rim: #ffb23f;
+    --far: #241934; --far-foot: #1c1424; --woods: #1a1228; --firelight: #ffab4a38; --shade: #0009;
     --glow: radial-gradient(closest-side, #ffa72661, #ff6a1a2e 50%, #ff6a1a00);
-    --stars: block;
+    --day: none; --night: block;
+    --dots: #f7f7fc5e;
+    --board-top: #ffc277; --board: linear-gradient(#8a5225, #5a3213); --board-foot: #2f1a0a; --page-edge: #cbbba2; --lift: 0 12px 20px -6px #000c;
+    --beginner: #39c98a; --basic: #6fa3ff; --intermediate: #a48cff; --advanced: #ff9f4d;
+    --stone: #4a4f6b; --stone-side: #2e3249; --stone-text: #c5c8d6;
+    --edge: linear-gradient(100deg, #6b7196, #2b2f48 12% 88%, #565b7d); --edge-rim: #7f86ad; --lamp: radial-gradient(closest-side, #ff8a244d, #ff6a1a1f 55%, #ff6a1a00);
+    --tile: #2a1f26; --tile-line: #5a3a2a;
   }
 }
 
@@ -70,22 +87,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .menu div a { padding-inline: .875rem; border-radius: .625rem; }
 .menu div a[aria-current] { background: var(--tint); }
 .foot { border-top: 1px solid var(--line); font-size: .9375rem; }
-.foot .wrap { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: 1.25rem 2.25rem; }
-.foot a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; padding-block: 1.25rem 2.25rem; }
+.foot a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.sign { display: inline-flex; align-items: center; gap: .625rem; margin-inline-end: auto; color: var(--text); font-weight: 700; font-size: 1.125rem; }
+.sign img { width: 2.25rem; height: 2.25rem; border-radius: .5625rem; box-shadow: 0 0 0 1px #ffffff26; }
 
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .625rem 1.625rem; border: 0; border-radius: 1rem; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-.button:hover { filter: brightness(1.06); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .625rem 1.625rem; border: 0; border-radius: 1rem; background: linear-gradient(90deg, #ff9a2e, #ff5a1f); box-shadow: inset 0 1px 0 #ffffff6b, inset 0 -3px 0 #a8300a47, 0 4px 18px -2px #ff6a1a66; color: var(--on-accent); font-weight: 600; text-decoration: none; transition: transform .16s var(--out), box-shadow .16s var(--out); }
+.button:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 #ffffff6b, inset 0 -3px 0 #a8300a47, 0 6px 20px #ff6a1a80; }
+.button:active { transform: translateY(1px); box-shadow: inset 0 1px 0 #ffffff47, inset 0 -1px 0 #a8300a47, 0 4px 12px #ff6a1a59; }
 
 /* The Chama, one drawing over the other: home.js turns on the pose it wants. Its feet are 2% from the foot. */
 .chama { position: absolute; width: var(--size); height: var(--size); pointer-events: none; transform-origin: 50% 98%; }
 .chama img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .1s .1s; }
 .chama img.is-on { z-index: 1; opacity: 1; transition: opacity .1s; }
-.chama.glowing::before { content: ""; position: absolute; inset: -14% -14% -2%; background: var(--glow); }
-.star { display: var(--stars); position: absolute; aspect-ratio: 1; fill: #ffc83d; }
+/* The line around its white arms and legs, which a light page would hide. */
+.chama .line { display: var(--day); }
+.chama .line.is-on { z-index: 2; }
+.chama.glowing::before { content: ""; display: var(--night); position: absolute; inset: -14% -14% -2%; background: var(--glow); }
+.star { display: var(--night); position: absolute; aspect-ratio: 1; fill: #ffc83d; }
 
 /* The app's night: small white stars, only where no text ever is: around the Chama, in the page's margins and beside the menu */
 .hero, .closing { --dot: #fff 45%, #0000; }
-.hero::before, .hero::after, .closing::before, .closing::after { content: ""; display: var(--stars); position: absolute; inset: 0; opacity: .7; }
+.hero::before, .hero::after, .closing::before, .closing::after { content: ""; display: var(--night); position: absolute; inset: 0; opacity: .7; }
 .hero::before, .closing::before { inset-inline-start: calc(var(--chama-x) - var(--size) * .36); bottom: var(--hill); background: radial-gradient(1.8px 1.8px at 12% 6%, var(--dot)), radial-gradient(1.5px 1.5px at 34% 3%, var(--dot)), radial-gradient(2.2px 2.2px at 60% 9%, var(--dot)), radial-gradient(1.5px 1.5px at 92% 5%, var(--dot)), radial-gradient(1.8px 1.8px at 5% 24%, var(--dot)), radial-gradient(1.5px 1.5px at 80% 17%, var(--dot)), radial-gradient(1.8px 1.8px at 97% 30%, var(--dot)), radial-gradient(1.5px 1.5px at 3% 50%, var(--dot)), radial-gradient(1.8px 1.8px at 94% 54%, var(--dot)), radial-gradient(1.8px 1.8px at 8% 74%, var(--dot)), radial-gradient(1.5px 1.5px at 97% 80%, var(--dot)); }
 .hero::before { top: var(--header); }
 .closing::before { inset-inline-start: calc(var(--chama-x) - var(--size) * .28); }
@@ -93,20 +117,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .closing::after { background: radial-gradient(1.5px 1.5px at 18% .9rem, var(--dot)), radial-gradient(1.8px 1.8px at 43% 1.2rem, var(--dot)), radial-gradient(1.5px 1.5px at 66% .7rem, var(--dot)), radial-gradient(2.2px 2.2px at 88% 1rem, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 21%, var(--dot)), radial-gradient(1.5px 1.5px at calc(var(--pad) * .4) 46%, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 69%, var(--dot)), radial-gradient(1.5px 1.5px at calc(100% - var(--pad) * .45) 13%, var(--dot)), radial-gradient(1.8px 1.8px at calc(100% - var(--pad) * .45) 41%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 39rem) 12%, var(--dot)), radial-gradient(1.8px 1.8px at calc(50% - 39rem) 36%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 39rem) 60%, var(--dot)), radial-gradient(1.8px 1.8px at calc(50% + 40rem) 25%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% + 40rem) 49%, var(--dot)); }
 [dir="rtl"] :is(.hero, .closing)::after { transform: scaleX(-1); }
 
-/* The hill at the foot of a sky, with its lit edge */
+/* What is at the foot of a sky: a far hill with pines and, before it, the Chama's own, with its lit edge */
 .hill { position: absolute; z-index: 1; inset: auto 0 -1px; width: 100%; height: var(--hill); }
 .hill.narrow { display: none; }
-.hill .rim { fill: none; stroke: var(--rim); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.hill .rim { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
 .hill .rim.soft { stroke-width: 8; opacity: .28; }
-[dir="rtl"] .hill.wide { transform: scaleX(-1); }
+.hill.far { z-index: 0; height: calc(var(--hill) * 1.34); }
+.woods { position: absolute; z-index: 0; width: 20rem; fill: var(--woods); }
+.woods.start { inset-inline-start: 0; bottom: calc(var(--hill) * 1.05 - .75rem); }
+.woods.end { inset-inline-end: 0; bottom: calc(var(--hill) * 1.14 - .75rem); }
+[dir="rtl"] :is(.hill, .woods) { transform: scaleX(-1); }
+/* By day, a round sun that comes up behind the Chama */
+.sun { display: var(--day); position: absolute; z-index: 0; inset-inline-start: var(--chama-x); bottom: calc(var(--hill) + var(--size) * .2); width: calc(var(--size) * 1.14); aspect-ratio: 1; margin-inline-start: calc(var(--size) * -.57); translate: 0 50%; border-radius: 50%; background: radial-gradient(circle, #fff6d6, #ffe59a 58%, #ffd36a); }
+.sun::before { content: ""; position: absolute; z-index: -1; inset: -28%; border-radius: 50%; background: radial-gradient(closest-side, #ffce6e80 64%, #ffce6e3d 74%, #ffce6e00); }
+/* The Chama's light on the ground, and the shadow of its feet: both start at the line it stands on */
+.firelight, .shadow { position: absolute; z-index: 1; inset-inline-start: var(--chama-x); }
+.firelight { bottom: calc(var(--feet) + .25rem - var(--hill) * .8); width: calc(var(--size) * 2.2); height: calc(var(--hill) * .8); margin-inline-start: calc(var(--size) * -1.1); background: radial-gradient(50% 100% at 50% 0, var(--firelight), #0000); }
+.shadow { bottom: calc(var(--feet) - var(--size) * .035); width: calc(var(--size) * .44); height: calc(var(--size) * .06); margin-inline-start: calc(var(--size) * -.22); background: radial-gradient(closest-side, var(--shade), #0000); }
 
 /* The first screen: a page to read over the night, and its words, which go up as stars */
 /* What takes room in it follows the screen's height too, so the button is in sight when the page opens. */
-.hero { --hill: clamp(5.25rem, 15.5svh, 8.5rem); --size: clamp(12.5rem, min(29vw, 46svh), 21.25rem); --chama-x: calc(50% + min(50vw, 36.25rem) - var(--pad) - var(--size) * .35); position: relative; margin-top: calc(-1 * var(--header)); background: var(--sky); overflow: clip; }
+.hero { --hill: clamp(5.25rem, 15.5svh, 8.5rem); --feet: calc(var(--hill) - .5625rem); --size: clamp(12.5rem, min(29vw, 46svh), 21.25rem); --chama-x: calc(50% + min(50vw, 36.25rem) - var(--pad) - var(--size) * .35); position: relative; margin-top: calc(-1 * var(--header)); background: var(--sky); overflow: clip; }
 .hero .first { position: relative; z-index: 3; padding-block: calc(var(--header) + clamp(.5rem, min(2.4vw, 3svh), 2.125rem)) calc(var(--hill) + clamp(.875rem, 3.2svh, 1.625rem)); }
 .hero .first > * { max-width: min(49.375rem, 100% - var(--size) * .735); }
 .hero h1 { margin: 0; font-size: clamp(2.125rem, min(3.7vw, 6.4svh), 2.75rem); line-height: 1.18; }
-.hero > .chama { z-index: 2; inset-inline-start: var(--chama-x); bottom: calc(var(--hill) - var(--size) * .02 - .5625rem); margin-inline-start: calc(var(--size) * -.5); }
+.hero > .chama { z-index: 2; inset-inline-start: var(--chama-x); bottom: calc(var(--feet) - var(--size) * .02); margin-inline-start: calc(var(--size) * -.5); }
+/* The book it holds stays on the side away from the text. */
+[dir="rtl"] .hero > .chama img { transform: scaleX(-1); }
 .languages { display: flex; flex-wrap: wrap; gap: .5rem; }
 .languages button { flex: none; display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .375rem .875rem .375rem .6875rem; border: 0; border-radius: 1.375rem; background: var(--chip); color: var(--text); font-size: .9375rem; white-space: nowrap; }
 .languages button[aria-pressed="true"] { background: var(--chip-on); box-shadow: inset 0 0 0 2px var(--accent); }
@@ -121,10 +158,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .page.aided { font-size: clamp(1.25rem, min(2.35vw, 3.5svh), 1.75rem); line-height: 2.35; }
 .page:lang(ar) { line-height: 2.7; }
 .page span { white-space: nowrap; }
-.page button { margin: 0 -5px; padding: 1px 5px; border: 0; border-radius: .625rem; line-height: 1.36; background: linear-gradient(var(--spark), var(--spark)) 50% 100% / 0 3px no-repeat; transition: background-size .5s var(--out), background-color .2s, color .2s; }
+/* A dotted line under each word shows that it can be tapped; a known one's is whole. */
+.page button { margin: 0 -5px; padding: 1px 5px; border: 0; border-radius: .625rem; line-height: 1.36; background: linear-gradient(var(--spark), var(--spark)) 50% 100% / 0 3px no-repeat border-box, radial-gradient(circle, var(--dots) 1px, #0000 1.4px) 0 100% / 5px 3px repeat-x content-box; transition: background-size .5s var(--out), background-color .2s, color .2s; }
+/* Without spaces between the words, each one's line ends a little before the next. */
+.page:is(:lang(ja), :lang(zh)) button:not(.is-known) { background-image: linear-gradient(var(--spark), var(--spark)), repeating-linear-gradient(90deg, var(--dots) 0 2px, #0000 2px 5px); background-position: 50% 100%; background-size: 0 3px, calc(100% - 7px) 2px; background-repeat: no-repeat; }
 .page button:hover { background-color: var(--chip); }
-.page button.is-known { background-size: calc(100% - .625rem) 3px; }
-.page button[aria-pressed="true"] { background-color: var(--accent); color: var(--on-accent); }
+.page button.is-known { background-size: calc(100% - .625rem) 3px, 5px 0; }
+.page button[aria-pressed="true"] { background-color: var(--accent); background-image: none !important; box-shadow: 0 6px 18px #ff6a1a59; color: var(--on-accent); }
 /* The reading over its word, drawn here rather than by <ruby>: that one spreads a word shorter than its
    reading, and Arabic's last vowel leaves its letter. The word is the last line, so it sits on the text's. */
 .page .read { display: inline-block; text-align: center; }
@@ -165,21 +205,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .small { margin: 0; font-size: .875rem; color: var(--muted); }
 
 /* The shelf. Each row of covers stands on a board; the name is under it. */
-.levels { display: flex; flex-wrap: wrap; gap: .375rem 1.5rem; margin: 0 0 1.875rem; padding: 0; list-style: none; }
+.levels { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: 0 0 1.875rem; padding: 0; list-style: none; }
 .levels li { white-space: nowrap; }
+.levels li::before { content: ""; display: inline-block; width: .75rem; height: .75rem; margin-inline-end: .5rem; border-radius: 50%; background: var(--level); }
+[data-level="beginner"] { --level: var(--beginner); }
+[data-level="basic"] { --level: var(--basic); }
+[data-level="intermediate"] { --level: var(--intermediate); }
+[data-level="advanced"] { --level: var(--advanced); }
 .levels b { color: var(--text); font-weight: 600; }
 .shelf { --gap: 1.375rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.875rem var(--gap); margin: 0; padding: 0; list-style: none; }
-.shelf button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: start; }
-.shelf b { display: block; color: var(--text); font-weight: 600; font-size: .9375rem; line-height: 1.35; }
-.shelf small { font-size: .875rem; color: var(--muted); }
-.cover { position: relative; display: block; margin-bottom: 1.125rem; perspective: 900px; }
-/* The pages, which show when the cover starts to open. */
-.cover::before { content: ""; position: absolute; inset: 1.2% 1.6% 1.2% 0; border-radius: 4px .625rem .625rem 4px; background: linear-gradient(90deg, #d9cab2, #fffbf5 14%); }
-.cover::after { content: ""; position: absolute; inset: 100% calc(var(--gap) / -2) auto; height: .4375rem; background: linear-gradient(var(--rim), color-mix(in srgb, var(--rim) 42%, var(--bg)) 32%, color-mix(in srgb, var(--rim) 20%, var(--bg))); box-shadow: 0 8px 14px #0003; }
-.cover img { position: relative; width: 100%; aspect-ratio: 7 / 10; object-fit: cover; border-radius: 5px .75rem .75rem 5px; box-shadow: inset 4px 0 0 #0003; transform-origin: 0 50%; transition: transform .4s var(--out); }
-.shelf button:focus-visible img { transform: rotateY(-22deg); }
-@media (hover: hover) { .shelf button:hover img { transform: rotateY(-22deg); } }
-.shelf .is-out .cover img, .shelf .is-out .cover::before { visibility: hidden; }
+.shelf button { display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; background: none; text-align: start; }
+/* The level comes before the name, so a long name doesn't push it down. */
+.shelf small { order: 1; display: flex; align-items: center; gap: .375rem; margin-bottom: .125rem; color: var(--level); font-weight: 600; font-size: .8125rem; }
+.shelf small::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--level); }
+.shelf b { order: 2; color: var(--text); font-weight: 600; font-size: .9375rem; line-height: 1.35; }
+.cover { position: relative; display: block; width: 100%; margin-bottom: 1.75rem; perspective: 900px; }
+/* The pages: their edge, and what shows when the cover starts to open. */
+.cover::before { content: ""; position: absolute; inset: 1.4% -.3125rem 1% 0; border-radius: 4px .5rem .5rem 4px; background: repeating-linear-gradient(90deg, #0000 0 2px, #0000001f 2px 3px), linear-gradient(90deg, #d9cab2, #fffbf5 14% 96%, var(--page-edge)); box-shadow: var(--lift); }
+/* The board, which the phone stands on too. */
+.cover::after, .device::after { content: ""; position: absolute; inset: 100% calc(var(--gap) / -2) auto; height: .875rem; background: linear-gradient(var(--board-top) 2px, #0000 0), linear-gradient(#0000 calc(100% - 2px), var(--board-foot) 0), var(--board); box-shadow: 0 14px 22px -4px #0006; }
+.shelf li:first-child .cover::after { border-start-start-radius: 4px; border-end-start-radius: 4px; }
+.cover img { position: relative; width: 100%; aspect-ratio: 7 / 10; object-fit: cover; border-radius: 5px .75rem .75rem 5px; box-shadow: 0 0 0 1px #0000002e; }
+/* The light on the cover, and the fold beside its spine. */
+.spine { position: absolute; inset: 0; border-radius: 5px .75rem .75rem 5px; background: linear-gradient(90deg, #0006, #ffffff3d 1.6%, #ffffff14 4.4%, #0000004d 5.4%, #0000001f 7%, #0000 10%), linear-gradient(115deg, #ffffff2e, #fff0 34%); box-shadow: inset 0 1px 0 #ffffff40; }
+.cover :is(img, .spine) { transform-origin: 0 50%; transition: transform .4s var(--out); }
+.shelf button:focus-visible .cover :is(img, .spine) { transform: rotateY(-22deg); }
+@media (hover: hover) { .shelf button:hover .cover :is(img, .spine) { transform: rotateY(-22deg); } }
+.shelf .is-out .cover :is(img, .spine), .shelf .is-out .cover::before { visibility: hidden; }
 
 /* A book of the shelf, open: its cover turns to the left page, and the story starts on the right one */
 .opened { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: clip; }
@@ -208,34 +260,60 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .close svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 
 /* The trail: the steps, and the Chama on the app's map. With home.js, the page's scroll makes it climb. */
-.trail { --map: min(max(35rem, 84svh), 54vw); --size: clamp(8rem, 19vw, 12.25rem); }
+.trail { --size: clamp(8rem, 19vw, 12.25rem); }
 .stage { overflow: clip; }
 .stage .wrap { display: grid; grid-template: 1fr auto auto 1fr / minmax(0, clamp(14rem, 36vw, 25rem)) minmax(0, 1fr); column-gap: clamp(1.5rem, 3.6vw, 2.75rem); }
 .trail h2 { grid-row: 2; margin: 0 0 1.875rem; font-size: clamp(1.6875rem, 3.4vw, 2.5rem); }
-.steps { grid-row: 3; position: relative; display: grid; gap: 1.375rem; margin: 0; padding: 0; padding-inline-start: 2.125rem; list-style: none; }
-.steps::before, .steps::after { content: ""; position: absolute; inset-inline-start: .375rem; top: .75rem; bottom: 3.75rem; width: 4px; border-radius: 2px; background: var(--line); }
-.steps::after { background: var(--spark); transform: scaleY(var(--way, 1)); transform-origin: 50% 0; }
-.steps li { position: relative; }
-.steps li::before { content: ""; position: absolute; z-index: 1; inset-inline-start: -2.125rem; top: .375rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--line); box-shadow: 0 0 0 4px var(--bg); transition: background .3s; }
-.steps .is-past::before { background: var(--spark); }
+.steps { grid-row: 3; position: relative; display: grid; gap: 1.375rem; margin: 0; padding: 0; padding-inline-start: 3rem; list-style: none; counter-reset: step; }
+.steps::before, .steps::after { content: ""; position: absolute; inset-inline-start: .8125rem; top: .75rem; bottom: 3.75rem; width: 4px; border-radius: 2px; background: var(--line); }
+.steps::after { background: var(--node); transform: scaleY(var(--way, 1)); transform-origin: 50% 0; }
+.steps li { position: relative; counter-increment: step; }
+/* A medal with the step's number, as on the map. */
+.steps li::before { content: counter(step); position: absolute; z-index: 1; inset-inline-start: -3rem; top: -.125rem; display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 50%; background: var(--stone); box-shadow: 0 3px 0 var(--stone-side), 0 0 0 5px var(--bg), 0 3px 0 5px var(--bg); color: var(--stone-text); font-size: .9375rem; font-weight: 700; line-height: 1; transition: background .3s; }
+.steps .is-past::before { background: #ffcb45; box-shadow: 0 3px 0 #b87a08, 0 0 0 5px var(--bg), 0 3px 0 5px var(--bg); color: #5a3600; }
 .steps b { display: block; font-size: 1.1875rem; line-height: 1.4; font-weight: 600; color: var(--muted); transition: color .3s; }
 .steps p { margin: 2px 0 0; color: var(--muted); transition: color .3s; }
 .steps .is-on b { color: var(--text); }
 .steps .is-on p { color: var(--body); }
-.map { grid-area: 1 / 2 / -1; position: relative; width: var(--map); height: 35rem; }
+/* It goes to the edge of the screen. */
+.map { grid-area: 1 / 2 / -1; position: relative; height: 35rem; max-width: 68rem; margin-inline-end: calc((100vw - min(100vw, 72.5rem)) / -2 - var(--pad)); }
 .window { position: absolute; inset: 0; overflow: clip; }
-.window::after { content: ""; position: absolute; inset: 0 -1px; background: linear-gradient(90deg, var(--bg), #0000 14% 86%, var(--bg)), linear-gradient(var(--bg), #0000 11% 89%, var(--bg)); }
+/* It comes out of the page's ground on the side of the steps and, on a screen so wide that it ends before the edge (`--past`), on the other too. */
+.window::after { --side: 90deg; --past: clamp(0px, (50vw + 8.5rem - var(--pad) - 68rem) * 1000, 9rem); content: ""; position: absolute; inset: 0 -1px; background: linear-gradient(var(--side), var(--bg), color-mix(in srgb, var(--bg) 78%, #0000) 5%, color-mix(in srgb, var(--bg) 42%, #0000) 11%, color-mix(in srgb, var(--bg) 14%, #0000) 18%, #0000 27% calc(100% - var(--past)), var(--bg) calc(100% + 1px)), linear-gradient(var(--bg), #0000 9% 91%, var(--bg)); }
+[dir="rtl"] .window::after { --side: -90deg; }
 .world { position: absolute; left: 0; bottom: -60px; width: 100%; }
 .is-live .world { top: 0; bottom: auto; will-change: transform; }
 .world > img { position: absolute; left: 0; width: 100%; mask-image: linear-gradient(to top, #0000, #000 var(--fade, 0%)); }
 .world svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .world path { fill: none; stroke-linejoin: round; }
-.edge { stroke: #8a6a3d; stroke-width: 104; }
-.way { stroke: #d9b47a; stroke-width: 84; }
-.node ellipse { fill: #6f7490; transition: fill .4s; }
-.node ellipse + ellipse { fill: #b9bdd2; }
-.node.is-on ellipse { fill: #c98f12; }
-.node.is-on ellipse + ellipse { fill: #ffc83d; }
+.world use { stroke-linecap: round; }
+.cast { stroke: #2b1a0c26; stroke-width: 114; }
+.bank { stroke: #7d5a30; stroke-width: 102; }
+.earth { stroke: #cfa264; stroke-width: 88; }
+.worn { stroke: #e2bd83; stroke-width: 54; }
+.world .marks { fill: #b98a4c; opacity: .55; }
+.world .pebbles { fill: #a58a63; }
+.world .pebbles.dark { fill: #6f5636; }
+/* The way the Chama has already done, lit. What covers the rest goes up and the drawing stays where it is: two layers
+   that only move, so the page doesn't paint the whole map again at each step. */
+.done { position: absolute; inset: 0; overflow: clip; transform: translateY(calc((1 - var(--done, 0)) * 100%)); }
+.world .done svg { transform: translateY(calc((var(--done, 0) - 1) * 100%)); }
+.is-live :is(.done, .done svg) { will-change: transform; }
+.halo { stroke: #ffd24f80; stroke-width: 58; }
+.light { stroke: #ffdd70; stroke-width: 34; }
+.node * { transition: fill .4s, stroke .4s; }
+.node .drop { fill: #1a0f0666; }
+.node .side { fill: #6d7290; }
+.node .face { fill: #aeb3cc; }
+.node .ring { fill: none; stroke: #8b90ad; stroke-width: 5; }
+.node .shine { stroke: #ffffff8c; stroke-width: 6; stroke-linecap: round; }
+.node text { fill: #4b4f6c; font: 700 58px Poppins, sans-serif; text-anchor: middle; }
+.node.is-on .drop { fill: #c98f12; }
+.node.is-on .side { fill: #b87a08; }
+.node.is-on .face { fill: #ffcb45; }
+.node.is-on .ring { stroke: #e2a01f; }
+.node.is-on text { fill: #7a4a00; }
+.node.is-here text { opacity: 0; }
 .chest { position: absolute; aspect-ratio: 1; }
 .chest img { position: absolute; inset: 0; transition: opacity .2s .35s; }
 .chest img + img, .chest.is-open img { opacity: 0; }
@@ -261,15 +339,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .app { overflow-x: clip; }
 .app .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem clamp(1.75rem, 5.6vw, 4.5rem); align-items: center; }
 .app .lead { margin-bottom: 1.25rem; }
-.device { position: relative; --size: 13.75rem; padding-inline-end: 7.25rem; }
-.device::after { content: ""; position: absolute; inset: 100% -1.5rem auto; height: .4375rem; border-radius: 3px; background: linear-gradient(var(--rim), color-mix(in srgb, var(--rim) 42%, var(--bg)) 32%, color-mix(in srgb, var(--rim) 20%, var(--bg))); }
+.device { position: relative; z-index: 0; --size: 13.75rem; --scale: .76; padding-inline-end: 7.25rem; }
+.device::after { inset: 100% -1.5rem auto; border-radius: 4px; }
+/* The Chama's light behind it, and its keys. */
+.lamp { position: absolute; z-index: -1; inset-block: -2rem -3rem; inset-inline: -9rem -4rem; background: var(--lamp); }
+.keys, .keys::after { position: absolute; width: 4px; border-start-end-radius: 3px; border-end-end-radius: 3px; background: var(--edge-rim); }
+.keys { z-index: -1; inset-inline-start: calc(27.5rem * var(--scale) + 16px); top: calc(11rem * var(--scale)); height: calc(4.25rem * var(--scale)); }
+.keys::after { content: ""; inset-inline-start: 0; top: calc(5.875rem * var(--scale)); height: calc(7.125rem * var(--scale)); }
 .device .chama { z-index: 2; inset-inline-end: -1.875rem; bottom: calc(var(--size) * -.02); }
-.phone { --scale: .76; position: relative; width: calc(27.5rem * var(--scale)); height: calc(47.75rem * var(--scale)); box-sizing: content-box; border: 8px solid var(--bezel); border-bottom: 0; border-radius: 2.875rem 2.875rem 0 0; background: var(--screen); overflow: clip; direction: ltr; box-shadow: var(--shadow); }
+.phone { position: relative; width: calc(27.5rem * var(--scale)); height: calc(47.75rem * var(--scale)); box-sizing: content-box; border: 8px solid #0000; border-bottom: 0; border-radius: 2.875rem 2.875rem 0 0; background: linear-gradient(var(--screen), var(--screen)) padding-box, var(--edge) border-box; overflow: clip; direction: ltr; box-shadow: 0 0 0 1.5px var(--edge-rim), var(--shadow); }
 .screens { position: absolute; left: 0; top: 0; width: 27.5rem; height: 47.75rem; transform: scale(var(--scale)); transform-origin: 0 0; color: var(--text); }
 .screens :is(p, h3) { margin: 0; }
 .screens button { padding: 0; border: 0; background: none; }
 .status { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; height: 3.25rem; padding: 0 1.875rem; font-size: 1.0625rem; font-weight: 600; }
 .status svg { width: 3.25rem; fill: currentColor; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.camera { position: absolute; left: 50%; top: 50%; width: 1.25rem; height: 1.25rem; margin: -.625rem; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #39436e, #0a0b12 46%); box-shadow: 0 0 0 1px #ffffff1f; }
 .screen { position: absolute; inset: 3.25rem 0 0; transition: opacity .3s, transform .42s var(--out), visibility 0s .42s; visibility: hidden; opacity: 0; }
 .screen.reader { transform: translateX(-2.5rem); }
 .screen.quiz { transform: translateX(3.5rem); padding-inline: 1.5rem; }
@@ -319,15 +403,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stages button { min-height: 2.75rem; padding: .375rem 1.25rem; border: 1px solid var(--line); border-radius: 1.375rem; background: var(--card); color: var(--text); }
 .stages [aria-current] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .points { display: grid; gap: 1.25rem; margin: 0; }
+.points > div { position: relative; min-height: 3.875rem; padding-inline-start: 4.875rem; }
 .points dt { color: var(--text); font-weight: 600; font-size: 1.125rem; }
 .points dd { max-width: 36em; margin: 2px 0 0; }
+/* A sample of what each point is about. */
+.tile { position: absolute; inset-inline-start: 0; top: .125rem; display: grid; place-content: center; justify-items: center; width: 3.75rem; height: 3.75rem; border: 1px solid var(--tile-line); border-radius: 1rem; background: var(--tile); color: var(--link); line-height: 1; }
+.tile b { font-size: 1.625rem; }
+.tile :is(:lang(en), :lang(es)) { font-size: 1.375rem; }
+.tile small + b { font-size: 1.5rem; }
+.tile u { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.tile small { margin-bottom: 3px; color: var(--body); font-size: .75rem; font-weight: 400; line-height: 1.1; }
 
 /* The invitation. At night its sky is bluer than the first one, and so is the ground from its hill to the page's end. */
 @media (prefers-color-scheme: dark) {
-  .closing, .home + .foot { --bg: #0c0e1b; --sky: linear-gradient(#141a47, #232c68 55%, #3a3f7c); --hill-lit: #171c3b; }
+  .closing, .home + .foot { --bg: #0c0e1b; --sky: linear-gradient(#141a47, #232c68 55%, #3a3f7c); --hill-lit: #171c3b; --far: #2c3270; --far-foot: #1d2250; --woods: #232963; --firelight: #ffb23f33; }
 }
-.closing { --hill: 6.875rem; --size: clamp(11rem, 33vw, 21.25rem); --chama-x: calc(50% + min(50vw, 36.25rem) - var(--pad) - var(--size) * .56); position: relative; margin-top: clamp(2.5rem, 6vw, 5.625rem); background: var(--sky); overflow: clip; }
-.closing .wrap { position: relative; z-index: 3; padding-block: clamp(2.75rem, 6vw, 5.25rem) calc(var(--hill) + 1.5rem); }
+.closing { --hill: 6.875rem; --feet: calc(var(--hill) * .93 - .5rem); --size: clamp(11rem, 33vw, 21.25rem); --chama-x: calc(50% + min(50vw, 36.25rem) - var(--pad) - var(--size) * .56); position: relative; background: linear-gradient(var(--page), #0000 11rem), var(--sky); overflow: clip; }
+.closing .wrap { position: relative; z-index: 3; padding-block: clamp(4rem, 9vw, 8rem) calc(var(--hill) + 1.5rem); }
 .closing .wrap > * { max-width: min(38.75rem, 100% - var(--size) * .88); }
 .closing h2 { margin: 0 0 .75rem; font-size: clamp(1.75rem, 3.8vw, 2.75rem); }
 .closing p { margin: 0; color: var(--text); font-size: 1.125rem; }
@@ -335,7 +427,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .invite .button { min-height: 3.625rem; padding-inline: 2.125rem; font-size: 1.125rem; }
 .address { color: var(--text); overflow-wrap: anywhere; }
 .closing .small { color: var(--body); font-size: .9375rem; }
-.closing > .chama { z-index: 2; inset-inline-start: var(--chama-x); bottom: calc(var(--hill) * .93 - var(--size) * .02 - .5rem); margin-inline-start: calc(var(--size) * -.5); }
+.closing > .chama { z-index: 2; inset-inline-start: var(--chama-x); bottom: calc(var(--feet) - var(--size) * .02); margin-inline-start: calc(var(--size) * -.5); }
 .home + .foot { border-top: 0; background: var(--bg); }
 
 /* Help */
@@ -370,6 +462,8 @@ th { background: var(--tint); color: var(--text); }
 
 /* The screens' sizes are in em (1em = 16px), so who reads with larger letters gets a narrower screen's layout. */
 
+/* The pines of the text's side would be behind it. */
+@media (max-width: 79.99em) { .woods.start { display: none; } }
 /* Between a phone and a computer: a tablet, or half of a computer's screen */
 @media (max-width: 63.99em) {
   .hero .first > :is(h1, .languages) { max-width: none; }
@@ -378,13 +472,17 @@ th { background: var(--tint); color: var(--text); }
   .hero > .star { inset-inline-start: calc(var(--chama-x) + var(--size) * .3) !important; top: auto !important; bottom: calc(var(--hill) + var(--size) * .98); }
   .hero::before { top: auto; height: calc(var(--size) * .85); }
   .hero::after { background: radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 21%, var(--dot)), radial-gradient(1.5px 1.5px at calc(var(--pad) * .4) 46%, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 69%, var(--dot)), radial-gradient(1.5px 1.5px at calc(100% - var(--pad) * .45) 13%, var(--dot)), radial-gradient(1.8px 1.8px at calc(100% - var(--pad) * .45) 41%, var(--dot)); }
-  /* The map goes to the edge of the screen, and its notes stay inside it. */
-  .map { margin-inline-end: calc(-1 * var(--pad)); }
+  .woods { width: 13rem; }
+  /* The map's notes stay inside the screen. */
+  .window::after { background: linear-gradient(90deg, var(--bg), #0000 14% 86%, var(--bg)), linear-gradient(var(--bg), #0000 11% 89%, var(--bg)); }
   .note { left: auto; right: var(--pad); top: calc(var(--y, 0) * 1px - var(--size) * .8 - 4.875rem); min-height: 3.875rem; }
   .note.before { left: var(--pad); right: auto; }
-  .device { --size: 10rem; padding-inline-end: 3.75rem; }
+  .device { --size: 10rem; --scale: .6; padding-inline-end: 3.75rem; }
   .device .chama { inset-inline-end: -1.5rem; }
-  .phone { --scale: .6; }
+  /* The Chama stands over the last lines. */
+  .text .next ~ .next { padding-inline-end: 5.5rem; }
+  /* What it reads starts on the left in Arabic too, so there the Chama stays on the right. */
+  [dir="rtl"] .device { direction: ltr; }
   .stages { gap: .375rem; }
   .stages button { padding-inline: .875rem; }
   .help { grid-template-columns: minmax(0, 1fr); }
@@ -402,7 +500,7 @@ th { background: var(--tint); color: var(--text); }
 /* A phone: one thing under the other */
 @media (max-width: 34.99em), (max-width: 44.99em) and (min-height: 30.01em) {
   /* The page to read, its translation beside the Chama, and the button, which stays at the screen's foot. */
-  .hero { --hill: 9.25rem; --size: clamp(7.5rem, 100svh - 33rem, 13.75rem); --chama-x: calc(100% - var(--pad) - var(--size) * .4); }
+  .hero { --hill: 9.25rem; --feet: calc(var(--hill) * .945 - .5rem); --size: clamp(7.5rem, 100svh - 33rem, 13.75rem); --chama-x: calc(100% - var(--pad) - var(--size) * .4); }
   .hero .first { padding-block: calc(var(--header) + .5rem) 2.25rem; }
   .hero .first > * { max-width: none; }
   .hero h1 { font-size: clamp(1.5rem, 7.4vw, 2.125rem); }
@@ -415,18 +513,20 @@ th { background: var(--tint); color: var(--text); }
   .hero .sentence { display: grid; align-content: center; min-height: calc(var(--size) - .5rem); max-width: calc(100% - var(--size) * .82); margin-top: .5rem; padding: 0; border: 0; font-size: .9375rem; line-height: 1.5; }
   .hero .sentence > * { padding-inline-start: .75rem; border-inline-start: 3px solid var(--accent); }
   .hero > .star { display: none; }
-  .hero > .chama { bottom: calc(var(--hill) * .945 - var(--size) * .02 - .5rem); }
+  .hero .hill.far { height: calc(var(--hill) * 1.22); }
+  .sun { width: var(--size); margin-inline-start: calc(var(--size) * -.5); }
   .bar { position: sticky; inset: auto 0 0; padding-block: 1.5rem max(.875rem, env(safe-area-inset-bottom)); background: linear-gradient(#0000, var(--bg) 1.5rem); }
   .bar .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .875rem; align-items: center; }
   .slots { align-self: end; }
   .slots svg { width: 1.125rem; }
   .bar .hint { min-height: 2.7em; font-size: .875rem; line-height: 1.35; }
   .bar .button { grid-area: 1 / 2 / 3; padding-inline: 1.25rem; }
-  .hill.wide { display: none; }
+  .hill.wide, .woods { display: none; }
   .hill.narrow { display: block; }
+  .levels { display: grid; grid-template-columns: max-content max-content; gap: .5rem .875rem; font-size: .875rem; }
+  .levels li::before { margin-inline-end: .375rem; }
 
   /* One step at a time, under the map. */
-  .trail { --map: 100vw; }
   .stage .wrap { grid-template: auto auto auto / minmax(0, 1fr); }
   .trail h2 { grid-row: auto; margin: 0; }
   .map { grid-area: 2 / 1; height: 27.5rem; margin-inline: calc(-1 * var(--pad)); }
@@ -439,12 +539,13 @@ th { background: var(--tint); color: var(--text); }
   .is-live .steps .is-on { opacity: 1; transition: opacity .25s .14s; }
 
   .app .wrap { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  .device { justify-self: center; margin-bottom: 2.5rem; padding-inline-end: 2.5rem; }
+  .device { --scale: .66; justify-self: center; margin-bottom: 2.5rem; padding-inline-end: 2.5rem; }
   .device .chama { inset-inline-end: -2.25rem; }
-  .phone { --scale: .66; }
+  .lamp { inset-inline: -3rem; }
   .app .wrap > div + div { order: -1; display: contents; }
   .app h2, .app .lead, .app .stages { order: -1; }
   .app .points { order: 1; }
+  .sign { width: 100%; margin-bottom: .5rem; }
 }
 /* The languages in one line that slides, where a finger moves it. */
 @media (max-width: 34.99em), (max-width: 63.99em) and (pointer: coarse) {
@@ -461,14 +562,14 @@ th { background: var(--tint); color: var(--text); }
   .top nav .extra { display: none; }
 }
 @media (max-width: 34.99em) {
-  .levels { gap: .25rem 1rem; margin-bottom: 1.5rem; font-size: .9375rem; }
+  .levels { margin-bottom: 1.5rem; }
   /* The left page goes off the screen. */
   .book { --page: min(21.25rem, 100vw - 2.75rem); height: min(35rem, 100dvh - 5rem); translate: 0 0; }
   .leaf { padding: 1.625rem 1.25rem 1rem 1.75rem; }
   .opening p { font-size: 1.1875rem; }
   .close { right: -.5rem; }
   .closing { --chama-x: 66%; --size: clamp(9rem, 50vw, 13rem); --hill: 5.625rem; }
-  .closing .wrap { padding-block: 2.25rem calc(var(--hill) + var(--size) * .82 + .5rem); }
+  .closing .wrap { padding-block: 4rem calc(var(--hill) + var(--size) * .82 + .5rem); }
   .closing .wrap > * { max-width: none; }
   .closing::before { top: auto; inset-inline-start: 0; height: calc(var(--size) * .75); }
   /* The text takes the whole width here: one star over it, and none on it. */
@@ -480,7 +581,10 @@ th { background: var(--tint); color: var(--text); }
   .contact .button { width: 100%; }
   .contact .address { text-align: center; }
 }
-@media (max-width: 23.75em) { .phone { --scale: .6; } }
+@media (max-width: 23.75em) {
+  .device { --scale: .6; }
+  .levels { column-gap: .625rem; font-size: .8125rem; }
+}
 @media (max-width: 22em) {
   :root { --pad: 1rem; }
   .top { font-size: 4.3vw; }
@@ -488,7 +592,8 @@ th { background: var(--tint); color: var(--text); }
   .brand { gap: .375rem; font-size: 5.4vw; }
   .brand img { width: 12vw; height: 12vw; }
   .stages button { padding-inline: .6875rem; font-size: .875rem; }
-  .phone { --scale: .55; }
+  .levels { display: flex; }
+  .device { --scale: .55; }
 }
 
 /* A phone on its side: little height, so less of everything */
@@ -518,8 +623,7 @@ th { background: var(--tint); color: var(--text); }
   .closing { --hill: 4.5rem; --size: clamp(8rem, 56svh, 15rem); }
 }
 @media (min-width: 35em) and (max-width: 44.99em) and (max-height: 30em) {
-  .device { --size: 8rem; padding-inline-end: 2.5rem; }
-  .phone { --scale: .5; }
+  .device { --size: 8rem; --scale: .5; padding-inline-end: 2.5rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .chama.glowing::before { animation: flicker 2.6s ease-in-out infinite alternate; }

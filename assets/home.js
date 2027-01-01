@@ -35,17 +35,18 @@
   ];
   /** Puts the Chama of `box` in another pose, with a hop. */
   const poser = (box) => {
-    const pictures = [...box.querySelectorAll("img")];
+    // Each pose has two: the drawing, and the line over it in the light theme.
+    const pictures = [...box.querySelectorAll("[data-pose]")];
     let wanted = pictures[0].dataset.pose;
     return async (pose, { hop = true } = {}) => {
       if (pose === wanted) return;
       wanted = pose;
-      const next = pictures.find((picture) => picture.dataset.pose === pose);
+      const next = pictures.find((picture) => picture.dataset.pose === pose && picture.matches(".pose"));
       if (next.dataset.src) loadPictures(box);
       await next.decode().catch(() => {});
       // Another pose may have been asked for while this one loaded.
       if (wanted !== pose) return;
-      for (const picture of pictures) picture.classList.toggle("is-on", picture === next);
+      for (const picture of pictures) picture.classList.toggle("is-on", picture.dataset.pose === pose);
       if (hop && !still.matches) box.animate(HOP, { duration: 520, easing: "cubic-bezier(.3, .7, .3, 1)" });
     };
   };
@@ -301,11 +302,12 @@
     const steps = [...trail.querySelectorAll(".steps li")];
     const notes = [...trail.querySelectorAll(".note")];
     const nodes = [...trail.querySelectorAll(".node")];
+    const lit = trail.querySelector(".done");
     const pose = poser(walker);
     const POSES = ["reading", "surprised", "happy", "cheering"];
     const last = steps.length - 1;
     // The path's own points, one for every `gap` of the way up.
-    const points = [...trail.querySelector(".way").getAttribute("d").matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(([, x, y]) => [Number(x), Number(y)]);
+    const points = [...trail.querySelector("#path").getAttribute("d").matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(([, x, y]) => [Number(x), Number(y)]);
     const tall = points[0][1];
     const gap = tall - points[1][1];
     const wide = trail.querySelector("svg").viewBox.baseVal.width;
@@ -334,6 +336,7 @@
       map.style.setProperty("--x", x * scale);
       map.style.setProperty("--y", top + (tall - up) * scale - (moving ? Math.abs(Math.sin(place * Math.PI * 7)) * 9 : 0));
       map.classList.add("is-placed");
+      lit.style.setProperty("--done", up / tall);
       trail.style.setProperty("--way", live ? place / last : 1);
       walker.classList.toggle("is-back", moving && goal < place);
       steps.forEach((step, index) => {
@@ -341,7 +344,11 @@
         step.classList.toggle("is-past", !live || index <= at);
       });
       notes.forEach((note, index) => note.classList.toggle("is-on", !moving && index === at));
-      nodes.forEach((node, index) => node.classList.toggle("is-on", index <= at));
+      nodes.forEach((node, index) => {
+        node.classList.toggle("is-on", index <= at);
+        // The Chama stands on the number.
+        node.classList.toggle("is-here", index === at);
+      });
       trail.querySelector(".chest").classList.toggle("is-open", !moving && at === last);
       pose(moving ? "running" : POSES[at], { hop: !moving });
     };
