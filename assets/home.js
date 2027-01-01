@@ -144,7 +144,8 @@
       word.classList.add("is-known");
       const count = knownIn(page);
       react(count === slots.length ? "cheering" : count % 2 ? "surprised" : "happy");
-      await fly(word, stars[count - 1]);
+      // Without room for the flame, the star goes to the count, by the button.
+      await fly(word, (flame.getClientRects().length ? stars : slots)[count - 1]);
       if (page.classList.contains("is-on")) light(knownIn(page));
     };
 
