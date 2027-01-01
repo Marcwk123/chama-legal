@@ -18,12 +18,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c0e1b; --card: #171a2c; --tint: #22253c; --line: #2d324d;
+    --bg: #0e0e12; --card: #171a2c; --tint: #22253c; --line: #2d324d;
     --text: #f7f7fc; --body: #c5c8d6; --muted: #a1a5b8;
     --link: #ffa95c; --accent: #ff8a24; --on-accent: #1d0f04;
     --right: #39c98a; --wrong: #ff7a86; --spark: #ffc83d; --node: #ffc83d; --node-edge: #c98f12;
     --chip: #ffffff17; --chip-on: #ff8a2438; --screen: #11131b; --bezel: #2b2f48; --shadow: 0 16px 36px #0007;
-    --sky-top: #141a47; --sky: linear-gradient(#141a47, #232c68 55%, #3a3f7c); --hill-lit: #171c3b; --rim: #ffb23f;
+    --sky-top: #0e0e12; --sky: linear-gradient(#0e0e12, #191b2a 34%, #2a1a2c 84%); --hill-lit: #2a1b22; --rim: #ffb23f;
     --glow: radial-gradient(closest-side, #ffa72661, #ff6a1a2e 50%, #ff6a1a00);
     --stars: block;
   }
@@ -56,8 +56,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top:has(+ main > .hero) { background: linear-gradient(var(--sky-top) calc(100% - var(--header)), #0000 0); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 1.25rem; padding-block: .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .6875rem; min-height: 3.25rem; font-weight: 700; font-size: 1.625rem; color: var(--text); text-decoration: none; }
-/* A little up: the flame's tip is light, and the face is what lines up with the name. */
-.brand img { width: 3.25rem; height: 3.25rem; translate: 0 -3px; }
+.brand img { width: 3rem; height: 3rem; border-radius: .75rem; box-shadow: 0 0 0 1px #ffffff26; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); text-decoration: none; }
 .top nav a:hover { text-decoration: underline; }
@@ -83,6 +82,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chama img.is-on { z-index: 1; opacity: 1; transition: opacity .1s; }
 .chama.glowing::before { content: ""; position: absolute; inset: -14% -14% -2%; background: var(--glow); }
 .star { display: var(--stars); position: absolute; aspect-ratio: 1; fill: #ffc83d; }
+
+/* The app's night: small white stars, only where no text ever is: around the Chama, in the page's margins and beside the menu */
+.hero, .closing { --dot: #fff 45%, #0000; }
+.hero::before, .hero::after, .closing::before, .closing::after { content: ""; display: var(--stars); position: absolute; inset: 0; opacity: .7; }
+.hero::before, .closing::before { inset-inline-start: calc(var(--chama-x) - var(--size) * .36); bottom: var(--hill); background: radial-gradient(1.8px 1.8px at 12% 6%, var(--dot)), radial-gradient(1.5px 1.5px at 34% 3%, var(--dot)), radial-gradient(2.2px 2.2px at 60% 9%, var(--dot)), radial-gradient(1.5px 1.5px at 92% 5%, var(--dot)), radial-gradient(1.8px 1.8px at 5% 24%, var(--dot)), radial-gradient(1.5px 1.5px at 80% 17%, var(--dot)), radial-gradient(1.8px 1.8px at 97% 30%, var(--dot)), radial-gradient(1.5px 1.5px at 3% 50%, var(--dot)), radial-gradient(1.8px 1.8px at 94% 54%, var(--dot)), radial-gradient(1.8px 1.8px at 8% 74%, var(--dot)), radial-gradient(1.5px 1.5px at 97% 80%, var(--dot)); }
+.hero::before { top: var(--header); }
+.closing::before { inset-inline-start: calc(var(--chama-x) - var(--size) * .28); }
+.hero::after { background: radial-gradient(1.8px 1.8px at calc(50% - 15rem) 1.1rem, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 10rem) 3rem, var(--dot)), radial-gradient(2.2px 2.2px at calc(50% - 6rem) 1.6rem, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 2rem) .7rem, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 21%, var(--dot)), radial-gradient(1.5px 1.5px at calc(var(--pad) * .4) 46%, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 69%, var(--dot)), radial-gradient(1.5px 1.5px at calc(100% - var(--pad) * .45) 13%, var(--dot)), radial-gradient(1.8px 1.8px at calc(100% - var(--pad) * .45) 41%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 39rem) 12%, var(--dot)), radial-gradient(1.8px 1.8px at calc(50% - 39rem) 36%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 39rem) 60%, var(--dot)), radial-gradient(1.8px 1.8px at calc(50% + 40rem) 25%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% + 40rem) 49%, var(--dot)); }
+.closing::after { background: radial-gradient(1.5px 1.5px at 18% .9rem, var(--dot)), radial-gradient(1.8px 1.8px at 43% 1.2rem, var(--dot)), radial-gradient(1.5px 1.5px at 66% .7rem, var(--dot)), radial-gradient(2.2px 2.2px at 88% 1rem, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 21%, var(--dot)), radial-gradient(1.5px 1.5px at calc(var(--pad) * .4) 46%, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 69%, var(--dot)), radial-gradient(1.5px 1.5px at calc(100% - var(--pad) * .45) 13%, var(--dot)), radial-gradient(1.8px 1.8px at calc(100% - var(--pad) * .45) 41%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 39rem) 12%, var(--dot)), radial-gradient(1.8px 1.8px at calc(50% - 39rem) 36%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 39rem) 60%, var(--dot)), radial-gradient(1.8px 1.8px at calc(50% + 40rem) 25%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% + 40rem) 49%, var(--dot)); }
+[dir="rtl"] :is(.hero, .closing)::after { transform: scaleX(-1); }
 
 /* The hill at the foot of a sky, with its lit edge */
 .hill { position: absolute; z-index: 1; inset: auto 0 -1px; width: 100%; height: var(--hill); }
@@ -112,7 +121,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .page.aided { font-size: clamp(1.25rem, min(2.35vw, 3.5svh), 1.75rem); line-height: 2.35; }
 .page:lang(ar) { line-height: 2.7; }
 .page span { white-space: nowrap; }
-.page button { margin: 0 -5px; padding: 1px 5px; border: 0; border-radius: .625rem; line-height: 1.36; background: linear-gradient(var(--spark), var(--spark)) 50% 100% / 0 3px no-repeat; transition: background-size .5s var(--out), background-color .2s; }
+.page button { margin: 0 -5px; padding: 1px 5px; border: 0; border-radius: .625rem; line-height: 1.36; background: linear-gradient(var(--spark), var(--spark)) 50% 100% / 0 3px no-repeat; transition: background-size .5s var(--out), background-color .2s, color .2s; }
 .page button:hover { background-color: var(--chip); }
 .page button.is-known { background-size: calc(100% - .625rem) 3px; }
 .page button[aria-pressed="true"] { background-color: var(--accent); color: var(--on-accent); }
@@ -314,7 +323,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .points dd { max-width: 36em; margin: 2px 0 0; }
 
 /* The invitation, under the same sky */
-.closing { --hill: 6.875rem; --size: clamp(11rem, 33vw, 21.25rem); position: relative; margin-top: clamp(2.5rem, 6vw, 5.625rem); background: var(--sky); overflow: clip; }
+.closing { --hill: 6.875rem; --size: clamp(11rem, 33vw, 21.25rem); --chama-x: calc(50% + min(50vw, 36.25rem) - var(--pad) - var(--size) * .56); position: relative; margin-top: clamp(2.5rem, 6vw, 5.625rem); background: var(--sky); overflow: clip; }
 .closing .wrap { position: relative; z-index: 3; padding-block: clamp(2.75rem, 6vw, 5.25rem) calc(var(--hill) + 1.5rem); }
 .closing .wrap > * { max-width: min(38.75rem, 100% - var(--size) * .88); }
 .closing h2 { margin: 0 0 .75rem; font-size: clamp(1.75rem, 3.8vw, 2.75rem); }
@@ -323,7 +332,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .invite .button { min-height: 3.625rem; padding-inline: 2.125rem; font-size: 1.125rem; }
 .address { color: var(--text); overflow-wrap: anywhere; }
 .closing .small { color: var(--body); font-size: .9375rem; }
-.closing > .chama { z-index: 2; inset-inline-start: calc(50% + min(50vw, 36.25rem) - var(--pad) - var(--size) * .56); bottom: calc(var(--hill) * .93 - var(--size) * .02 - .5rem); margin-inline-start: calc(var(--size) * -.5); }
+.closing > .chama { z-index: 2; inset-inline-start: var(--chama-x); bottom: calc(var(--hill) * .93 - var(--size) * .02 - .5rem); margin-inline-start: calc(var(--size) * -.5); }
 .home + .foot { border-top: 0; }
 
 /* Help */
@@ -364,6 +373,8 @@ th { background: var(--tint); color: var(--text); }
   /* The title and the languages take the sky's room: the words' stars go to the count, by the button. */
   .flame, .hero > .star ~ .star { display: none; }
   .hero > .star { inset-inline-start: calc(var(--chama-x) + var(--size) * .3) !important; top: auto !important; bottom: calc(var(--hill) + var(--size) * .98); }
+  .hero::before { top: auto; height: calc(var(--size) * .85); }
+  .hero::after { background: radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 21%, var(--dot)), radial-gradient(1.5px 1.5px at calc(var(--pad) * .4) 46%, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--pad) * .4) 69%, var(--dot)), radial-gradient(1.5px 1.5px at calc(100% - var(--pad) * .45) 13%, var(--dot)), radial-gradient(1.8px 1.8px at calc(100% - var(--pad) * .45) 41%, var(--dot)); }
   /* The map goes to the edge of the screen, and its notes stay inside it. */
   .map { margin-inline-end: calc(-1 * var(--pad)); }
   .note { left: auto; right: var(--pad); top: calc(var(--y, 0) * 1px - var(--size) * .8 - 4.875rem); min-height: 3.875rem; }
@@ -440,7 +451,7 @@ th { background: var(--tint); color: var(--text); }
   /* The menu opens from the edge of the screen, wherever its button is. */
   .top .wrap { position: relative; column-gap: .5rem; }
   .brand { gap: .5625rem; font-size: 1.4375rem; }
-  .brand img { width: 3rem; height: 3rem; }
+  .brand img { width: 2.75rem; height: 2.75rem; }
   .menu { position: static; }
   .menu div { inset-inline-end: var(--pad); }
   .top nav { column-gap: .75rem; }
@@ -453,10 +464,10 @@ th { background: var(--tint); color: var(--text); }
   .leaf { padding: 1.625rem 1.25rem 1rem 1.75rem; }
   .opening p { font-size: 1.1875rem; }
   .close { right: -.5rem; }
-  .closing { --size: clamp(9rem, 50vw, 13rem); --hill: 5.625rem; }
+  .closing { --chama-x: 66%; --size: clamp(9rem, 50vw, 13rem); --hill: 5.625rem; }
   .closing .wrap { padding-block: 2.25rem calc(var(--hill) + var(--size) * .82 + .5rem); }
   .closing .wrap > * { max-width: none; }
-  .closing > .chama { inset-inline-start: 66%; }
+  .closing::before { top: auto; inset-inline-start: 0; height: calc(var(--size) * .75); }
   /* The text takes the whole width here: one star over it, and none on it. */
   .closing > .star { top: 1.125rem !important; }
   .closing > .star + .star { display: none; }
@@ -510,6 +521,9 @@ th { background: var(--tint); color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {
   .chama.glowing::before { animation: flicker 2.6s ease-in-out infinite alternate; }
   @keyframes flicker { from { opacity: .84; } to { opacity: 1; } }
+  :is(.hero, .closing)::before { animation: twinkle 1.5s ease-in-out infinite alternate; }
+  :is(.hero, .closing)::after { animation: twinkle 1.5s ease-in-out -1.5s infinite alternate; }
+  @keyframes twinkle { from { opacity: .3; } to { opacity: .95; } }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
