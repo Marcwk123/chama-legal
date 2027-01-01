@@ -322,7 +322,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .points dt { color: var(--text); font-weight: 600; font-size: 1.125rem; }
 .points dd { max-width: 36em; margin: 2px 0 0; }
 
-/* The invitation, under the same sky */
+/* The invitation. At night its sky is bluer than the first one, and so is the ground from its hill to the page's end. */
+@media (prefers-color-scheme: dark) {
+  .closing, .home + .foot { --bg: #0c0e1b; --sky: linear-gradient(#141a47, #232c68 55%, #3a3f7c); --hill-lit: #171c3b; }
+}
 .closing { --hill: 6.875rem; --size: clamp(11rem, 33vw, 21.25rem); --chama-x: calc(50% + min(50vw, 36.25rem) - var(--pad) - var(--size) * .56); position: relative; margin-top: clamp(2.5rem, 6vw, 5.625rem); background: var(--sky); overflow: clip; }
 .closing .wrap { position: relative; z-index: 3; padding-block: clamp(2.75rem, 6vw, 5.25rem) calc(var(--hill) + 1.5rem); }
 .closing .wrap > * { max-width: min(38.75rem, 100% - var(--size) * .88); }
@@ -333,7 +336,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .address { color: var(--text); overflow-wrap: anywhere; }
 .closing .small { color: var(--body); font-size: .9375rem; }
 .closing > .chama { z-index: 2; inset-inline-start: var(--chama-x); bottom: calc(var(--hill) * .93 - var(--size) * .02 - .5rem); margin-inline-start: calc(var(--size) * -.5); }
-.home + .foot { border-top: 0; }
+.home + .foot { border-top: 0; background: var(--bg); }
 
 /* Help */
 .help { display: grid; grid-template-columns: minmax(0, 1fr) 20.625rem; gap: 1.5rem 3.5rem; align-items: start; padding-block: 1rem 4.5rem; }
