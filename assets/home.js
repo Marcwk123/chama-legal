@@ -1,49 +1,486 @@
-// The home page's two things to try: tapping words in the reading, and the exercise. The page already
-// shows its first language and word without this file.
+// The home page's things to try: the words of the first screen, the shelf's books, the trail and the phone.
+// The page already shows its texts, its first page and its steps without this file.
 {
-  const reader = document.querySelector(".reader");
-  const languages = [...document.querySelectorAll(".languages button")];
-  const pages = [...reader.querySelectorAll(".page")];
-  const sentences = JSON.parse(reader.dataset.sentences);
-  const part = (name) => reader.querySelector(`[data-part="${name}"]`);
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
+  const middle = (box) => ({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
 
-  const showWord = (word) => {
-    const page = word.closest(".page");
-    for (const other of page.querySelectorAll("button")) other.setAttribute("aria-pressed", String(other === word));
-    const { text, reading, kind, meaning, lemma, note, sentence } = word.dataset;
-    part("word").textContent = text;
-    part("word").lang = page.lang;
-    part("reading").textContent = reading ?? "";
-    part("kind").textContent = [kind, lemma].filter(Boolean).join(" · ");
-    part("meaning").textContent = meaning;
-    part("note").textContent = note ?? "";
-    part("sentence").textContent = sentences[Number(sentence)];
+  /** Runs `action` once, when `element` is this near the screen ("0px", "60%"). */
+  const whenNear = (element, margin, action) => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        action();
+      },
+      { rootMargin: margin },
+    );
+    observer.observe(element);
+  };
+  /** The language to read in, for the first screen and the shelf's books. */
+  let language = document.querySelector(".page.is-on").dataset.language;
+  /** The pictures that wait for their part of the page. */
+  const loadPictures = (box) => {
+    for (const picture of box.querySelectorAll("[data-src]")) {
+      picture.src = picture.dataset.src;
+      picture.removeAttribute("data-src");
+    }
   };
 
-  const showLanguage = (code) => {
-    for (const button of languages) button.setAttribute("aria-pressed", String(button.dataset.language === code));
-    for (const page of pages) page.hidden = page.dataset.language !== code;
-    const page = pages.find((each) => each.dataset.language === code);
-    part("title").textContent = page.dataset.title;
-    part("title").lang = page.lang;
-    showWord(page.querySelector('[aria-pressed="true"]'));
+  const HOP = [
+    { transform: "none" },
+    { transform: "scale(1.04, .95)", offset: 0.22 },
+    { transform: "translateY(-3.5%) scale(.98, 1.03)", offset: 0.58 },
+    { transform: "none" },
+  ];
+  /** Puts the Chama of `box` in another pose, with a hop. */
+  const poser = (box) => {
+    const pictures = [...box.querySelectorAll("img")];
+    let wanted = pictures[0].dataset.pose;
+    return async (pose, { hop = true } = {}) => {
+      if (pose === wanted) return;
+      wanted = pose;
+      const next = pictures.find((picture) => picture.dataset.pose === pose);
+      if (next.dataset.src) loadPictures(box);
+      await next.decode().catch(() => {});
+      // Another pose may have been asked for while this one loaded.
+      if (wanted !== pose) return;
+      for (const picture of pictures) picture.classList.toggle("is-on", picture === next);
+      if (hop && !still.matches) box.animate(HOP, { duration: 520, easing: "cubic-bezier(.3, .7, .3, 1)" });
+    };
   };
 
-  for (const button of languages) button.addEventListener("click", () => showLanguage(button.dataset.language));
-  reader.addEventListener("click", (event) => {
-    const word = event.target.closest(".page button");
-    if (word) showWord(word);
-  });
+  /** The first screen: a tap opens a word's balloon, and the word goes up to the flame in the sky as a star. */
+  const startHero = () => {
+    const hero = document.querySelector(".hero");
+    const sentences = JSON.parse(hero.dataset.sentences);
+    const hints = JSON.parse(hero.dataset.hints);
+    const reading = hero.querySelector(".reading");
+    const pages = [...hero.querySelectorAll(".page")];
+    const languages = [...hero.querySelectorAll(".languages button")];
+    const balloon = hero.querySelector(".balloon");
+    const flame = hero.querySelector(".flame");
+    const stars = [...flame.querySelectorAll(".lit")];
+    const slots = [...hero.querySelectorAll(".slots svg")];
+    const part = (name) => hero.querySelector(`[data-part="${name}"]`);
+    const pose = poser(hero.querySelector(".chama"));
+    /** What the balloon says of a word. */
+    const PARTS = ["meaning", "kind", "note"];
+    let open = null;
+    let calm;
 
-  const exercise = document.querySelector(".exercise");
-  const options = [...exercise.querySelectorAll(".options button")];
-  for (const option of options) {
-    option.addEventListener("click", () => {
-      const right = option.dataset.right !== undefined;
-      for (const other of options) other.classList.remove("is-right", "is-wrong");
-      option.classList.add(right ? "is-right" : "is-wrong");
-      exercise.querySelector(".gap").textContent = right ? option.textContent : "\u00a0";
-      exercise.querySelector(".answer").textContent = option.dataset.answer;
+    const react = (name) => {
+      clearTimeout(calm);
+      pose(name);
+      calm = setTimeout(() => pose("book"), name === "cheering" ? 5200 : 3200);
+    };
+
+    const close = () => {
+      if (!open) return;
+      open.setAttribute("aria-pressed", "false");
+      open = null;
+      balloon.classList.remove("is-open");
+      for (const name of PARTS) part(name).textContent = "";
+    };
+
+    const show = (word) => {
+      close();
+      open = word;
+      word.setAttribute("aria-pressed", "true");
+      for (const name of PARTS) part(name).textContent = word.dataset[name] ?? "";
+      part("sentence").textContent = sentences[Number(word.dataset.sentence)];
+      balloon.classList.add("is-open");
+      // Under its word, inside the page's width; over it on the last lines, to leave the translation in sight.
+      const area = reading.getBoundingClientRect();
+      const box = word.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = balloon;
+      const center = middle(box).x - area.left;
+      const left = Math.max(0, Math.min(center - width / 2, area.width - width));
+      const above = box.bottom + 11 + height > area.bottom + 32;
+      balloon.classList.toggle("above", above);
+      balloon.style.left = `${left}px`;
+      balloon.style.top = `${above ? box.top - area.top - height - 11 : box.bottom - area.top + 11}px`;
+      balloon.style.setProperty("--tail", `${Math.max(18, Math.min(center - left, width - 18))}px`);
+      if (!still.matches) {
+        const from = `translateY(${above ? 8 : -8}px) scale(.96)`;
+        balloon.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.3, .7, .2, 1)" });
+      }
+    };
+
+    /** Lights as many stars as the page has known words. */
+    const light = (count) => {
+      stars.forEach((star, index) => star.classList.toggle("is-on", index < count));
+      slots.forEach((slot, index) => slot.classList.toggle("is-on", index < count));
+      flame.classList.toggle("is-lit", count >= slots.length);
+      hero.querySelector(".hint").textContent = hints[Math.min(count, hints.length - 1)];
+    };
+    const knownIn = (page) => page.querySelectorAll(".is-known").length;
+
+    const fly = async (word, star) => {
+      if (still.matches || !star) return;
+      const origin = hero.getBoundingClientRect();
+      const from = middle(word.getBoundingClientRect());
+      const to = middle(star.getBoundingClientRect());
+      const comet = slots[0].cloneNode(true);
+      comet.setAttribute("class", "comet");
+      hero.append(comet);
+      const at = (point, scale) => `translate(${point.x - origin.left}px, ${point.y - origin.top}px) scale(${scale})`;
+      const lift = { x: (from.x * 2 + to.x) / 3, y: Math.min(from.y, to.y) - 30 };
+      await comet.animate(
+        [
+          { opacity: 0, transform: at(from, 0.6) },
+          { opacity: 1, transform: at(from, 1.15), offset: 0.16 },
+          { transform: at(lift, 1), offset: 0.58 },
+          { opacity: 1, transform: at(to, 0.85) },
+        ],
+        { duration: 1050, easing: "cubic-bezier(.35, .05, .2, 1)" },
+      ).finished;
+      comet.remove();
+    };
+
+    const learn = async (word) => {
+      const page = word.closest(".page");
+      if (word.classList.contains("is-known")) return react("happy");
+      word.classList.add("is-known");
+      const count = knownIn(page);
+      react(count === slots.length ? "cheering" : count % 2 ? "surprised" : "happy");
+      await fly(word, stars[count - 1]);
+      if (page.classList.contains("is-on")) light(knownIn(page));
+    };
+
+    reading.addEventListener("click", (event) => {
+      const word = event.target.closest(".page button");
+      if (!word) return;
+      clearTimeout(example);
+      if (word === open && word.classList.contains("is-known")) return close();
+      if (word !== open) show(word);
+      learn(word);
     });
-  }
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".page button")) close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") close();
+    });
+    addEventListener("resize", close);
+
+    for (const button of languages) {
+      button.addEventListener("click", () => {
+        clearTimeout(example);
+        close();
+        language = button.dataset.language;
+        const page = pages.find((each) => each.dataset.language === language);
+        for (const each of languages) each.setAttribute("aria-pressed", String(each === button));
+        for (const each of pages) each.classList.toggle("is-on", each === page);
+        part("sentence").textContent = sentences[Number(page.querySelector("[data-example]").dataset.sentence)];
+        light(knownIn(page));
+        react("happy");
+      });
+    }
+
+    // Shows how: one word opens by itself, and only counts when it's tapped.
+    const example = setTimeout(() => {
+      if (open || scrollY > 200) return;
+      show(hero.querySelector(".page.is-on [data-example]"));
+      react("surprised");
+    }, 1600);
+    addEventListener("load", () => loadPictures(hero));
+  };
+
+  /** The shelf: a cover taken off it opens, and the story starts on the right page. */
+  const startShelf = () => {
+    const dialog = document.querySelector(".opened");
+    const book = dialog.querySelector(".book");
+    const opening = dialog.querySelector(".opening");
+    const [front, back] = dialog.querySelectorAll(".turn img");
+    const languages = [...dialog.querySelectorAll(".languages button")];
+    const FLIGHT = { duration: 560, easing: "cubic-bezier(.3, .7, .2, 1)" };
+    let story = null;
+    let cover = null;
+    let busy = false;
+
+    const read = (button) => {
+      language = button.dataset.language;
+      const page = document.querySelector(`.page[data-language="${language}"]`);
+      const [title, text] = window.chamaBooks[story][language];
+      for (const each of languages) each.setAttribute("aria-pressed", String(each === button));
+      opening.lang = page.lang;
+      opening.dir = page.dir;
+      opening.querySelector("h3").textContent = title;
+      opening.querySelector("p").textContent = text;
+      opening.scrollTop = 0;
+    };
+
+    /** From the book's place on the screen to the cover's on the shelf. */
+    const shelved = () => {
+      const from = book.getBoundingClientRect();
+      const to = cover.querySelector(".cover img").getBoundingClientRect();
+      return { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width}, ${to.height / from.height})` };
+    };
+
+    const open = async (button) => {
+      if (busy) return;
+      busy = true;
+      cover = button;
+      story = button.dataset.story;
+      const small = button.querySelector(".cover img").src;
+      front.src = back.src = small;
+      // The larger picture takes the small one's place once it's here.
+      const large = new Image();
+      large.src = small.replace("/covers/", "/covers/open/");
+      large.decode().then(() => {
+        if (cover === button) front.src = back.src = large.src;
+      }, () => {});
+      read(languages.find((each) => each.dataset.language === language));
+      dialog.showModal();
+      button.classList.add("is-out");
+      if (!still.matches) await book.animate([shelved(), { transform: "none" }], FLIGHT).finished;
+      book.classList.add("is-open");
+      busy = false;
+    };
+
+    const close = async () => {
+      if (busy) return;
+      busy = true;
+      book.classList.remove("is-open");
+      if (!still.matches) {
+        await wait(520);
+        await book.animate([{ transform: "none" }, shelved()], { ...FLIGHT, duration: 420 }).finished;
+      }
+      dialog.close();
+      cover.classList.remove("is-out");
+      busy = false;
+    };
+
+    for (const button of document.querySelectorAll(".shelf button")) button.addEventListener("click", () => open(button));
+    for (const button of languages) button.addEventListener("click", () => read(button));
+    dialog.querySelector(".close").addEventListener("click", close);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) close();
+    });
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      close();
+    });
+  };
+
+  /** The trail: the page's scroll takes the Chama from one step to the next. */
+  const startTrail = () => {
+    const trail = document.querySelector(".trail");
+    const map = trail.querySelector(".map");
+    const world = trail.querySelector(".world");
+    const walker = trail.querySelector(".chama");
+    const steps = [...trail.querySelectorAll(".steps li")];
+    const notes = [...trail.querySelectorAll(".note")];
+    const nodes = [...trail.querySelectorAll(".node")];
+    const pose = poser(walker);
+    const POSES = ["reading", "surprised", "happy", "cheering"];
+    const last = steps.length - 1;
+    // The path's own points, one for every `gap` of the way up.
+    const points = [...trail.querySelector(".way").getAttribute("d").matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(([, x, y]) => [Number(x), Number(y)]);
+    const tall = points[0][1];
+    const gap = tall - points[1][1];
+    const wide = trail.querySelector("svg").viewBox.baseVal.width;
+    const stops = nodes.map((node) => Number(node.dataset.up));
+    const between = (from, to, part) => from + (to - from) * part;
+
+    let place = 0;
+    let goal = 0;
+    let frame = 0;
+    let time = 0;
+    let idle;
+
+    const draw = () => {
+      const from = Math.min(last - 1, Math.floor(place));
+      const up = between(stops[from], stops[from + 1], place - from);
+      const point = Math.floor(up / gap);
+      const x = between(points[point][0], points[point + 1][0], up / gap - point);
+      const scale = map.clientWidth / wide;
+      const height = map.clientHeight;
+      const live = trail.classList.contains("is-live");
+      // The Chama stays where it is and the map goes by, until the map ends.
+      const top = live ? Math.max(height - tall * scale, Math.min(0, height * 0.7 - (tall - up) * scale)) : height + 60 - tall * scale;
+      const moving = Math.abs(place - Math.round(place)) > 0.02;
+      const at = Math.round(place);
+      if (live) world.style.transform = `translateY(${top}px)`;
+      map.style.setProperty("--x", x * scale);
+      map.style.setProperty("--y", top + (tall - up) * scale - (moving ? Math.abs(Math.sin(place * Math.PI * 7)) * 9 : 0));
+      map.classList.add("is-placed");
+      trail.style.setProperty("--way", live ? place / last : 1);
+      walker.classList.toggle("is-back", moving && goal < place);
+      steps.forEach((step, index) => {
+        step.classList.toggle("is-on", !live || index === at);
+        step.classList.toggle("is-past", !live || index <= at);
+      });
+      notes.forEach((note, index) => note.classList.toggle("is-on", !moving && index === at));
+      nodes.forEach((node, index) => node.classList.toggle("is-on", index <= at));
+      trail.querySelector(".chest").classList.toggle("is-open", !moving && at === last);
+      pose(moving ? "running" : POSES[at], { hop: !moving });
+    };
+
+    const tick = (now) => {
+      // The first frame can be from a little before `go`.
+      const passed = Math.max(0, Math.min(100, now - time));
+      time = now;
+      place += (goal - place) * (1 - Math.exp(-passed / 130));
+      if (Math.abs(goal - place) < 0.004) place = goal;
+      draw();
+      frame = place === goal ? 0 : requestAnimationFrame(tick);
+    };
+    const go = (to) => {
+      goal = to;
+      if (frame || goal === place) return;
+      time = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const follow = () => {
+      const box = trail.getBoundingClientRect();
+      const way = Math.max(0, Math.min(last, (-box.top / (box.height - innerHeight)) * last));
+      // The Chama rests a while at each step, before and after the page gets there.
+      const step = Math.floor(way);
+      const part = Math.max(0, Math.min(1, (way - step - 0.28) / 0.44));
+      go(step + part * part * (3 - 2 * part));
+      // It never stops halfway.
+      clearTimeout(idle);
+      idle = setTimeout(() => go(Math.round(goal)), 220);
+    };
+
+    /** The scene takes the whole screen, so it needs one tall enough, and who doesn't mind motion. */
+    const fit = () => {
+      const live = !still.matches && innerHeight >= 520;
+      trail.classList.toggle("is-live", live);
+      removeEventListener("scroll", follow);
+      if (live) {
+        addEventListener("scroll", follow, { passive: true });
+        follow();
+      } else {
+        world.style.transform = "";
+        place = goal = 0;
+      }
+      draw();
+    };
+    fit();
+    addEventListener("resize", fit);
+    still.addEventListener("change", fit);
+    whenNear(trail, "120%", () => loadPictures(trail));
+  };
+
+  /** The phone: it plays once by itself, and stops for whoever touches it. */
+  const startPhone = () => {
+    const device = document.querySelector(".device");
+    const phone = device.querySelector(".phone");
+    const finger = phone.querySelector(".finger");
+    const answer = phone.querySelector(".answer");
+    const options = [...phone.querySelectorAll(".options button")];
+    const right = options.find((option) => option.dataset.right !== undefined);
+    const stages = [...document.querySelectorAll(".stages button")];
+    const pose = poser(device.querySelector(".chama"));
+    const STATES = ["is-word", "is-saved", "is-quiz", "is-right"];
+    // Each new turn stops the one before.
+    let turn = 0;
+
+    const set = (...states) => {
+      for (const state of STATES) phone.classList.toggle(state, states.includes(state));
+      const stage = states.includes("is-quiz") ? 2 : states.includes("is-word") ? 1 : 0;
+      stages.forEach((button, index) => (index === stage ? button.setAttribute("aria-current", "step") : button.removeAttribute("aria-current")));
+    };
+    const clear = () => {
+      for (const option of options) option.classList.remove("is-right", "is-wrong");
+      answer.textContent = "";
+    };
+
+    const read = () => {
+      set();
+      pose("reading");
+    };
+    const tap = () => {
+      set("is-word");
+      pose("surprised");
+    };
+    const save = async () => {
+      const mine = turn;
+      set("is-word", "is-saved");
+      pose("happy");
+      await wait(1100);
+      if (mine === turn) ask();
+    };
+    const ask = () => {
+      clear();
+      set("is-saved", "is-quiz");
+      pose("thinking");
+    };
+    const choose = (option) => {
+      clear();
+      const hit = option === right;
+      option.classList.add(hit ? "is-right" : "is-wrong");
+      answer.textContent = option.dataset.answer;
+      set("is-saved", "is-quiz", ...(hit ? ["is-right"] : []));
+      pose(hit ? "cheering" : "surprised");
+    };
+
+    /** The finger goes to `target` and presses it. */
+    const press = async (target) => {
+      const screens = phone.querySelector(".screens");
+      const box = screens.getBoundingClientRect();
+      const scale = box.width / screens.offsetWidth;
+      const { x, y } = middle(target.getBoundingClientRect());
+      const at = (size) => `translate(${(x - box.left) / scale}px, ${(y - box.top) / scale}px) scale(${size})`;
+      await finger.animate(
+        [{ opacity: 0, transform: at(1.5) }, { opacity: 1, transform: at(1), offset: 0.55 }, { opacity: 1, transform: at(0.8) }],
+        { duration: 520, easing: "ease-out" },
+      ).finished;
+      finger.animate([{ opacity: 1, transform: at(0.8) }, { opacity: 0, transform: at(1.3) }], { duration: 300 });
+    };
+
+    const play = async () => {
+      const mine = ++turn;
+      const beats = [
+        [900, phone.querySelector(".tap"), tap],
+        [1700, phone.querySelector(".save"), save],
+        [3000, right, () => choose(right)],
+      ];
+      for (const [pause, target, action] of beats) {
+        await wait(pause);
+        if (mine !== turn) return;
+        await press(target);
+        if (mine !== turn) return;
+        action();
+      }
+    };
+
+    phone.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      turn += 1;
+      if (!button) return;
+      const open = phone.classList.contains("is-word");
+      if (button.matches(".tap")) (open ? read : tap)();
+      else if (button.matches(".save")) save();
+      else choose(button);
+    });
+    stages.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        turn += 1;
+        [read, tap, ask][index]();
+      });
+    });
+    whenNear(phone, "60%", () => loadPictures(device));
+    if (!still.matches) whenNear(phone, "-35% 0px", play);
+  };
+
+  /** The last Chama is happy when someone is about to accept the invitation. */
+  const startClosing = () => {
+    const closing = document.querySelector(".closing");
+    const pose = poser(closing.querySelector(".chama"));
+    const button = closing.querySelector(".button");
+    for (const event of ["pointerenter", "focus"]) button.addEventListener(event, () => pose("cheering"));
+    for (const event of ["pointerleave", "blur"]) button.addEventListener(event, () => pose("waving", { hop: false }));
+    whenNear(closing, "60%", () => loadPictures(closing));
+  };
+
+  startHero();
+  startShelf();
+  startTrail();
+  startPhone();
+  startClosing();
 }
