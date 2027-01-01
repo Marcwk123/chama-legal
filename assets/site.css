@@ -59,7 +59,7 @@ body { margin: 0; background: var(--bg); color: var(--body); font: 1rem/1.6 Popp
 h1, h2, h3, strong, summary { color: var(--text); }
 h1, h2, h3 { line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; }
 .home :is(p, dd) { text-wrap: pretty; }
-:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
+:lang(ja) :is(h1, h2, h3, .intro p) { word-break: auto-phrase; }
 :is(:lang(hi), :lang(ar)) :is(h1, h2, h3) { line-height: 1.4; }
 a { color: var(--link); }
 img { display: block; max-width: 100%; height: auto; }
@@ -69,8 +69,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Header and footer */
 .top { position: relative; z-index: 4; background: var(--sky-top); }
-/* On the home page the sky goes up behind the header, so the Chama's light isn't cut there. */
-.top:has(+ main > .hero) { background: linear-gradient(var(--sky-top) calc(100% - var(--header)), #0000 0); }
+/* On the home and help pages the sky goes up behind the header, so the Chama's light isn't cut there. */
+.top:has(+ main > :is(.hero, .dawn)) { background: linear-gradient(var(--sky-top) calc(100% - var(--header)), #0000 0); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 1.25rem; padding-block: .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .6875rem; min-height: 3.25rem; font-weight: 700; font-size: 1.625rem; color: var(--text); text-decoration: none; }
 .brand img { width: 3rem; height: 3rem; border-radius: .75rem; box-shadow: 0 0 0 1px #ffffff26; }
@@ -430,25 +430,72 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .closing > .chama { z-index: 2; inset-inline-start: var(--chama-x); bottom: calc(var(--feet) - var(--size) * .02); margin-inline-start: calc(var(--size) * -.5); }
 .home + .foot { border-top: 0; background: var(--bg); }
 
-/* Help */
-.help { display: grid; grid-template-columns: minmax(0, 1fr) 20.625rem; gap: 1.5rem 3.5rem; align-items: start; padding-block: 1rem 4.5rem; }
-.help h1 { margin: 1rem 0 .5rem; font-size: clamp(2rem, 4.4vw, 2.875rem); }
-.help h2 { margin: 2.25rem 0 .5rem; font-size: 1.375rem; }
-.help details { border-top: 1px solid var(--line); }
-.help details:last-of-type { border-bottom: 1px solid var(--line); }
-.help summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: .625rem 0; font-weight: 600; font-size: 1.0625rem; line-height: 1.4; cursor: pointer; list-style: none; }
-.help summary::-webkit-details-marker { display: none; }
-.help summary::after { content: ""; flex: none; width: .5625rem; height: .5625rem; margin-inline-end: .375rem; border: solid var(--link); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-.help details[open] summary::after { transform: translateY(2px) rotate(225deg); }
-.help details > div { padding-bottom: 1.125rem; }
-.help details p, .help details ol { max-width: 40em; margin: 0 0 .75rem; }
-.help ol { padding-inline-start: 1.4em; }
-.contact { position: sticky; top: 1.25rem; margin-top: 1.25rem; padding: 1.375rem 1.5rem 1.625rem; }
-.contact img { width: 7.5rem; margin: -.375rem auto .375rem; }
-.contact h2 { margin: 0 0 .5rem; }
+/* Help: the home page's sky and ground behind its title, and the Chama that answers, sitting on the card */
+.dawn { --hill: 6.5rem; position: relative; margin-top: calc(-1 * var(--header)); padding-block: calc(var(--header) + 2rem) calc(var(--hill) + .25rem); background: var(--sky); overflow: clip; }
+.dawn::before { --dot: #fff 45%, #0000; --side: calc(50% + min(50vw, 36.25rem) - var(--pad)); content: ""; display: var(--night); position: absolute; inset: 0; opacity: .75; background: radial-gradient(1.8px 1.8px at calc(50% - 13rem) 6.2rem, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 8rem) 7.4rem, var(--dot)), radial-gradient(2.2px 2.2px at calc(50% - 3rem) 5.6rem, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% + 1rem) 7.1rem, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 12rem) 1.3rem, var(--dot)), radial-gradient(2.2px 2.2px at calc(50% - 6rem) 2.4rem, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 2rem) .9rem, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--side) - 21.5rem) 5.4rem, var(--dot)), radial-gradient(1.5px 1.5px at calc(var(--side) - 18.5rem) 8.6rem, var(--dot)), radial-gradient(1.5px 1.5px at calc(var(--side) - 17rem) 6.3rem, var(--dot)), radial-gradient(1.8px 1.8px at calc(var(--side) - 1.5rem) 5.8rem, var(--dot)), radial-gradient(1.5px 1.5px at calc(var(--side) - 3rem) 8.9rem, var(--dot)), radial-gradient(1.8px 1.8px at calc(50% - 39rem) 32%, var(--dot)), radial-gradient(1.5px 1.5px at calc(50% - 44rem) 18%, var(--dot)), radial-gradient(1.8px 1.8px at calc(50% + 39rem) 24%, var(--dot)), radial-gradient(2.2px 2.2px at calc(50% + 43rem) 40%, var(--dot)); }
+[dir="rtl"] .dawn::before { transform: scaleX(-1); }
+.dawn .woods { width: 14rem; }
+.dawn .wrap { position: relative; z-index: 2; }
+.intro { max-width: calc(100% - 24.125rem); min-height: 11.5rem; }
+.intro h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4.4vw, 2.875rem); }
+.intro p { margin: 0; text-wrap: balance; }
+.icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--link); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Up to where the card begins, so the four fit in a line. */
+.jumps { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.125rem; margin-inline-end: -2.75rem; }
+.jumps a { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .375rem 1rem .375rem .75rem; border-radius: 1.375rem; background: var(--chip); color: var(--text); font-size: .9375rem; text-decoration: none; transition: background-color .2s; }
+
+/* The Chama's light is wider than the smallest phones. */
+.answers { overflow-x: clip; position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 20.625rem; gap: 1.5rem 3.5rem; align-items: start; margin-top: -3.5rem; }
+.group { scroll-margin-top: 1.25rem; }
+.group + .group { margin-top: 2.5rem; }
+.group h2 { display: flex; align-items: center; gap: .875rem; margin: 0 0 .875rem; font-size: 1.375rem; }
+.mark { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--tile-line); border-radius: .875rem; background: var(--tile); }
+.mark .icon { width: 1.375rem; height: 1.375rem; }
+.rows { border: 1px solid var(--line); border-radius: 1.25rem; background: var(--card); overflow: clip; }
+.rows details + details { border-top: 1px solid var(--line); }
+.rows details[open] { background: linear-gradient(color-mix(in srgb, var(--tile) 62%, #0000), #0000 7rem); }
+.rows summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding-block: .625rem; padding-inline: 1.25rem 1rem; font-weight: 600; font-size: 1.0625rem; line-height: 1.4; cursor: pointer; list-style: none; transition: color .2s, background-color .2s; }
+.rows summary::-webkit-details-marker { display: none; }
+.rows details[open] summary { color: var(--link); }
+/* Inside the card, which would cut it. */
+.rows summary:focus-visible { outline-offset: -4px; border-radius: 1.125rem; }
+/* The arrow (::before) on its round button (::after) */
+.rows summary::after { content: ""; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--tile); transition: background-color .2s; }
+.rows summary::before { content: ""; position: absolute; z-index: 1; inset-inline-end: 1.6875rem; top: 50%; width: .5rem; height: .5rem; margin-top: -.375rem; border: solid var(--link); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .28s var(--out), border-color .2s; }
+.rows details[open] summary::after { background: var(--accent); }
+.rows details[open] summary::before { border-color: var(--on-accent); transform: translateY(3px) rotate(225deg); }
+@media (hover: hover) {
+  .jumps a:hover { background: var(--chip-on); }
+  .rows summary:hover { background: color-mix(in srgb, var(--tint) 60%, #0000); }
+}
+/* flow-root: the first step's medal goes a little over its line, and the sliding box would cut it. */
+.rows details > div { display: flow-root; padding: 0 1.25rem .5rem; }
+.rows :is(p, ol) { max-width: 40em; margin: 0 0 .75rem; }
+.rows p { line-height: 1.75; }
+/* Steps, as the trail's */
+.rows ol { display: grid; gap: .875rem; margin-block: .25rem 1rem; padding: 0; list-style: none; counter-reset: step; }
+.rows li { position: relative; min-height: 1.75rem; padding-inline-start: 2.75rem; counter-increment: step; }
+.rows li::before { content: counter(step); position: absolute; z-index: 1; inset-inline-start: 0; top: -.125rem; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #ffcb45; box-shadow: 0 3px 0 #b87a08; color: #5a3600; font-size: .875rem; font-weight: 700; line-height: 1; }
+.rows li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: .75rem; top: 1.5rem; bottom: -1rem; width: 4px; background: var(--node); opacity: .5; }
+/* A button's name, drawn as one */
+.rows strong { display: inline-block; max-width: 100%; padding: .125rem .5rem .1875rem; border-radius: .5rem; background: var(--tile); box-shadow: inset 0 0 0 1px var(--tile-line); font-size: .9375em; font-weight: 600; line-height: 1.5; }
+/* Without spaces between the words, it would touch the ones beside it. */
+:is(:lang(ja), :lang(zh)) .rows strong { margin-inline: .25rem; }
+
+/* Its top is where the hill's edge goes by. */
+.contact { --size: 15rem; position: sticky; top: 12.5rem; margin-top: -3.5rem; padding: 2rem 1.5rem 1.625rem; background: linear-gradient(var(--firelight), #0000 7rem), var(--card); }
+.contact > .chama { left: 50%; bottom: calc(100% - var(--size) * .142); margin-left: calc(var(--size) * -.5); }
+/* The sun goes down behind the card, and the shadow is on its edge. */
+.contact .sun { inset-inline-start: 50%; bottom: 46%; width: 92%; margin-inline-start: -46%; clip-path: inset(-40% -40% 15.4%); }
+.contact > .chama::after { content: ""; position: absolute; inset: 84.4% 24% 10.6%; background: radial-gradient(closest-side, var(--shade), #0000); }
+.contact h2 { margin: 0 0 .5rem; font-size: 1.375rem; }
 .contact p { margin: 0 0 1rem; }
 .contact .button { width: 100%; }
-.contact .address { margin: .875rem 0 0; text-align: center; font-size: .9375rem; overflow-wrap: anywhere; }
+.contact .address { margin: .875rem 0 0; text-align: center; font-size: .9375rem; }
+
+/* The page ends on the same hill, and the footer is on its ground. */
+.dusk { --hill: 5.5rem; position: relative; height: 12.5rem; overflow: clip; }
+.help + .foot { position: relative; border-top: 0; }
 
 /* The legal pages and the licenses */
 .doc { max-width: 50rem; padding-block: .5rem 2.5rem; }
@@ -485,11 +532,15 @@ th { background: var(--tint); color: var(--text); }
   [dir="rtl"] .device { direction: ltr; }
   .stages { gap: .375rem; }
   .stages button { padding-inline: .875rem; }
-  .help { grid-template-columns: minmax(0, 1fr); }
-  .contact { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; align-items: center; }
-  .contact img { grid-row: 1 / 5; }
-  .contact .button { width: auto; justify-self: start; }
-  .contact .address { text-align: start; }
+  .dawn::before { background: radial-gradient(1.8px 1.8px at 56% 5.7rem, var(--dot)), radial-gradient(1.5px 1.5px at 67% 7.2rem, var(--dot)), radial-gradient(2.2px 2.2px at 81% 5.9rem, var(--dot)), radial-gradient(1.5px 1.5px at 93% 7.5rem, var(--dot)); }
+  .intro { max-width: none; min-height: 0; }
+  .jumps { margin-inline-end: 0; }
+  .answers { grid-template-columns: minmax(0, 1fr); }
+  /* Under the answers, with the whole Chama in sight when the page goes to it. */
+  .contact { position: relative; top: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2.5rem; margin-top: 11.5rem; scroll-margin-top: 12.5rem; }
+  .contact :is(h2, p) { grid-column: 1; }
+  .contact .button { grid-area: 1 / 2 / 3; align-self: center; min-width: 15rem; }
+  .contact .address { grid-area: 3 / 2; margin: 0; }
 }
 /* The shelf slides, from side to side. */
 @media (max-width: 55.99em) {
@@ -522,6 +573,8 @@ th { background: var(--tint); color: var(--text); }
   .bar .hint { min-height: 2.7em; font-size: .875rem; line-height: 1.35; }
   .bar .button { grid-area: 1 / 2 / 3; padding-inline: 1.25rem; }
   .hill.wide, .woods { display: none; }
+  .dawn { --hill: 5rem; }
+  .dusk { height: 8rem; }
   .hill.narrow { display: block; }
   .levels { display: grid; grid-template-columns: max-content max-content; gap: .5rem .875rem; font-size: .875rem; }
   .levels li::before { margin-inline-end: .375rem; }
@@ -577,9 +630,15 @@ th { background: var(--tint); color: var(--text); }
   .closing > .star + .star { display: none; }
   .invite { margin-top: 1.25rem; }
   .invite .button { width: 100%; }
-  .contact { display: block; }
-  .contact .button { width: 100%; }
-  .contact .address { text-align: center; }
+  .dawn { padding-block: calc(var(--header) + 1.5rem) calc(var(--hill) + 1.25rem); }
+  .answers { margin-top: -2.25rem; }
+  /* They slide from side to side, as the home page's languages. */
+  .jumps { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .rows summary { padding-inline: 1rem .75rem; }
+  .rows summary::before { inset-inline-end: 1.4375rem; }
+  .rows details > div { padding-inline: 1rem; }
+  .contact { --size: 14rem; display: block; margin-top: 12rem; }
+  .contact .address { margin-top: .875rem; }
 }
 @media (max-width: 23.75em) {
   .device { --scale: .6; }
@@ -628,9 +687,13 @@ th { background: var(--tint); color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {
   .chama.glowing::before { animation: flicker 2.6s ease-in-out infinite alternate; }
   @keyframes flicker { from { opacity: .84; } to { opacity: 1; } }
-  :is(.hero, .closing)::before { animation: twinkle 1.5s ease-in-out infinite alternate; }
+  :is(.hero, .closing, .dawn)::before { animation: twinkle 1.5s ease-in-out infinite alternate; }
   :is(.hero, .closing)::after { animation: twinkle 1.5s ease-in-out -1.5s infinite alternate; }
   @keyframes twinkle { from { opacity: .3; } to { opacity: .95; } }
+  /* An answer slides open, where the browser knows how; in the others it's just there. */
+  .rows { interpolate-size: allow-keywords; }
+  .rows details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .32s var(--out), opacity .22s, content-visibility .32s allow-discrete; }
+  .rows details[open]::details-content { height: auto; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
