@@ -677,26 +677,6 @@
       flying = false;
       react();
     });
-
-    const address = closing.querySelector(".address span");
-    const copier = closing.querySelector(".address button");
-    let copied;
-    copier.hidden = false;
-    copier.parentElement.ariaLive = "polite";
-    copier.addEventListener("click", async () => {
-      const selection = getSelection();
-      try {
-        await navigator.clipboard.writeText(address.textContent);
-      } catch {
-        // Where the page may not do it by itself: the browser's own copy, of the selected address.
-        selection.selectAllChildren(address);
-        if (!document.execCommand("copy")) return;
-        selection.removeAllRanges();
-      }
-      copier.classList.add("is-copied");
-      clearTimeout(copied);
-      copied = setTimeout(() => copier.classList.remove("is-copied"), 2000);
-    });
   };
 
   startHero();
