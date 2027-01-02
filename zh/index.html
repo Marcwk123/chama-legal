@@ -121,30 +121,32 @@
 <h2>每种语言都有 56 篇故事和文章</h2>
 <p class="lead">经典童话、寓言、原创故事和日常生活的文章，分为四个级别。打开一本书，读读开头吧。</p>
 <ul class="levels">
-<li data-level="beginner"><b>入门</b> 14 篇</li>
-<li data-level="basic"><b>基础</b> 14 篇</li>
-<li data-level="intermediate"><b>中级</b> 16 篇</li>
-<li data-level="advanced"><b>高级</b> 12 篇</li>
+<li data-level="beginner"><button type="button" aria-pressed="false"><b>入门</b> <span>14 篇</span></button></li>
+<li data-level="basic"><button type="button" aria-pressed="false"><b>基础</b> <span>14 篇</span></button></li>
+<li data-level="intermediate"><button type="button" aria-pressed="false"><b>中级</b> <span>16 篇</span></button></li>
+<li data-level="advanced"><button type="button" aria-pressed="false"><b>高级</b> <span>12 篇</span></button></li>
 </ul>
 <ul class="shelf">
-<li><button type="button" data-story="goldilocks"><span class="cover"><img src="../assets/covers/goldilocks.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>金发姑娘和三只熊</b><small data-level="beginner">入门</small></button></li>
-<li><button type="button" data-story="gingerbread-boy"><span class="cover"><img src="../assets/covers/gingerbread-boy.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>姜饼人</b><small data-level="beginner">入门</small></button></li>
-<li><button type="button" data-story="seven-oclock-bus"><span class="cover"><img src="../assets/covers/seven-oclock-bus.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>七点的校车</b><small data-level="beginner">入门</small></button></li>
-<li><button type="button" data-story="little-red-riding-hood"><span class="cover"><img src="../assets/covers/little-red-riding-hood.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>小红帽</b><small data-level="basic">基础</small></button></li>
-<li><button type="button" data-story="urashima-taro"><span class="cover"><img src="../assets/covers/urashima-taro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>浦岛太郎</b><small data-level="basic">基础</small></button></li>
-<li><button type="button" data-story="ordering-food"><span class="cover"><img src="../assets/covers/ordering-food.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>在餐厅点菜</b><small data-level="basic">基础</small></button></li>
-<li><button type="button" data-story="momotaro"><span class="cover"><img src="../assets/covers/momotaro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>桃太郎</b><small data-level="intermediate">中级</small></button></li>
-<li><button type="button" data-story="emperors-new-clothes"><span class="cover"><img src="../assets/covers/emperors-new-clothes.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>国王的新衣</b><small data-level="intermediate">中级</small></button></li>
-<li><button type="button" data-story="beauty-and-the-beast"><span class="cover"><img src="../assets/covers/beauty-and-the-beast.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>美女与野兽</b><small data-level="intermediate">中级</small></button></li>
-<li><button type="button" data-story="the-necklace"><span class="cover"><img src="../assets/covers/the-necklace.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>项链</b><small data-level="advanced">高级</small></button></li>
-<li><button type="button" data-story="octopus-color"><span class="cover"><img src="../assets/covers/octopus-color.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>章鱼怎样变色</b><small data-level="advanced">高级</small></button></li>
-<li><button type="button" data-story="why-reading-helps"><span class="cover"><img src="../assets/covers/why-reading-helps.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>为什么阅读能帮助学外语</b><small data-level="advanced">高级</small></button></li>
+<li data-level="beginner" style="--i:0"><button type="button" data-story="goldilocks"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/goldilocks.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>金发姑娘和三只熊</b><small>入门</small></button></li>
+<li data-level="beginner" style="--i:1"><button type="button" data-story="gingerbread-boy"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/gingerbread-boy.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>姜饼人</b><small>入门</small></button></li>
+<li data-level="beginner" style="--i:2"><button type="button" data-story="seven-oclock-bus"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/seven-oclock-bus.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>七点的校车</b><small>入门</small></button></li>
+<li data-level="basic" style="--i:3"><button type="button" data-story="little-red-riding-hood"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/little-red-riding-hood.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>小红帽</b><small>基础</small></button></li>
+<li data-level="basic" style="--i:4"><button type="button" data-story="urashima-taro"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/urashima-taro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>浦岛太郎</b><small>基础</small></button></li>
+<li data-level="basic" style="--i:5"><button type="button" data-story="ordering-food"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/ordering-food.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>在餐厅点菜</b><small>基础</small></button></li>
+<li data-level="intermediate" style="--i:0"><button type="button" data-story="momotaro"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/momotaro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>桃太郎</b><small>中级</small></button></li>
+<li data-level="intermediate" style="--i:1"><button type="button" data-story="emperors-new-clothes"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/emperors-new-clothes.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>国王的新衣</b><small>中级</small></button></li>
+<li data-level="intermediate" style="--i:2"><button type="button" data-story="beauty-and-the-beast"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/beauty-and-the-beast.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>美女与野兽</b><small>中级</small></button></li>
+<li data-level="advanced" style="--i:3"><button type="button" data-story="the-necklace"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/the-necklace.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>项链</b><small>高级</small></button></li>
+<li data-level="advanced" style="--i:4"><button type="button" data-story="octopus-color"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/octopus-color.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>章鱼怎样变色</b><small>高级</small></button></li>
+<li data-level="advanced" style="--i:5"><button type="button" data-story="why-reading-helps"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/why-reading-helps.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>为什么阅读能帮助学外语</b><small>高级</small></button></li>
 </ul>
 </div>
 <dialog class="opened" aria-labelledby="opened-title">
 <div class="book" dir="ltr">
+<i class="cloth"></i>
 <div class="leaf">
-<div class="opening"><h3 id="opened-title"></h3><p></p></div>
+<div class="opening"><p class="kicker" lang="zh-Hans" dir="auto"><b></b> · <span></span></p><h3 id="opened-title"></h3><p class="passage"></p></div>
+<p class="chosen" aria-hidden="true"></p>
 <div class="languages" role="group" aria-label="书的语言">
 <button type="button" data-language="en" aria-pressed="true"><img src="../assets/flags/us.svg" alt="" width="24" height="24"><span lang="en">English</span></button>
 <button type="button" data-language="es" aria-pressed="false"><img src="../assets/flags/es.svg" alt="" width="24" height="24"><span lang="es">Español</span></button>
@@ -158,9 +160,10 @@
 <button type="button" data-language="hi" aria-pressed="false"><img src="../assets/flags/in.svg" alt="" width="24" height="24"><span lang="hi">हिन्दी</span></button>
 <button type="button" data-language="ar" aria-pressed="false"><img src="../assets/flags/arab-league.svg" alt="" width="24" height="24"><span lang="ar">العربية</span></button>
 </div>
-<p class="more" dir="auto">后面的内容在应用里。</p>
+<div class="onward"><p class="more" dir="auto">后面的内容在应用里。</p><a class="button" href="#testar">参加测试</a></div>
 </div>
-<div class="turn"><img class="front" alt="" width="400" height="571"><img class="back" alt="" width="400" height="571"></div>
+<div class="turn"><i class="cloth"></i><img class="front" alt="" width="400" height="571"><img class="back" alt="" width="400" height="571"><i class="fold"></i></div>
+<div class="sheet" inert><div class="leaf"></div><img class="back" alt="" width="400" height="571"><i class="fold"></i></div>
 <button type="button" class="close" aria-label="合上书"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </dialog>

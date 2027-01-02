@@ -121,30 +121,32 @@
 <h2>언어마다 이야기와 글 56편</h2>
 <p class="lead">옛이야기, 우화, 창작 이야기, 일상의 글을 네 가지 수준으로 읽어요. 책을 펼쳐 첫 부분을 읽어 보세요.</p>
 <ul class="levels">
-<li data-level="beginner"><b>입문</b> 14편</li>
-<li data-level="basic"><b>초급</b> 14편</li>
-<li data-level="intermediate"><b>중급</b> 16편</li>
-<li data-level="advanced"><b>고급</b> 12편</li>
+<li data-level="beginner"><button type="button" aria-pressed="false"><b>입문</b> <span>14편</span></button></li>
+<li data-level="basic"><button type="button" aria-pressed="false"><b>초급</b> <span>14편</span></button></li>
+<li data-level="intermediate"><button type="button" aria-pressed="false"><b>중급</b> <span>16편</span></button></li>
+<li data-level="advanced"><button type="button" aria-pressed="false"><b>고급</b> <span>12편</span></button></li>
 </ul>
 <ul class="shelf">
-<li><button type="button" data-story="goldilocks"><span class="cover"><img src="../assets/covers/goldilocks.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>골디락스와 곰 세 마리</b><small data-level="beginner">입문</small></button></li>
-<li><button type="button" data-story="gingerbread-boy"><span class="cover"><img src="../assets/covers/gingerbread-boy.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>생강빵 소년</b><small data-level="beginner">입문</small></button></li>
-<li><button type="button" data-story="seven-oclock-bus"><span class="cover"><img src="../assets/covers/seven-oclock-bus.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>일곱 시 버스</b><small data-level="beginner">입문</small></button></li>
-<li><button type="button" data-story="little-red-riding-hood"><span class="cover"><img src="../assets/covers/little-red-riding-hood.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>빨간 모자</b><small data-level="basic">초급</small></button></li>
-<li><button type="button" data-story="urashima-taro"><span class="cover"><img src="../assets/covers/urashima-taro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>우라시마 타로</b><small data-level="basic">초급</small></button></li>
-<li><button type="button" data-story="ordering-food"><span class="cover"><img src="../assets/covers/ordering-food.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>식당에서 음식 주문하는 법</b><small data-level="basic">초급</small></button></li>
-<li><button type="button" data-story="momotaro"><span class="cover"><img src="../assets/covers/momotaro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>모모타로, 복숭아 소년</b><small data-level="intermediate">중급</small></button></li>
-<li><button type="button" data-story="emperors-new-clothes"><span class="cover"><img src="../assets/covers/emperors-new-clothes.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>임금님의 새 옷</b><small data-level="intermediate">중급</small></button></li>
-<li><button type="button" data-story="beauty-and-the-beast"><span class="cover"><img src="../assets/covers/beauty-and-the-beast.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>미녀와 야수</b><small data-level="intermediate">중급</small></button></li>
-<li><button type="button" data-story="the-necklace"><span class="cover"><img src="../assets/covers/the-necklace.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>목걸이</b><small data-level="advanced">고급</small></button></li>
-<li><button type="button" data-story="octopus-color"><span class="cover"><img src="../assets/covers/octopus-color.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>문어는 어떻게 색을 바꿀까요</b><small data-level="advanced">고급</small></button></li>
-<li><button type="button" data-story="why-reading-helps"><span class="cover"><img src="../assets/covers/why-reading-helps.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>읽기가 언어 공부에 도움이 되는 이유</b><small data-level="advanced">고급</small></button></li>
+<li data-level="beginner" style="--i:0"><button type="button" data-story="goldilocks"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/goldilocks.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>골디락스와 곰 세 마리</b><small>입문</small></button></li>
+<li data-level="beginner" style="--i:1"><button type="button" data-story="gingerbread-boy"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/gingerbread-boy.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>생강빵 소년</b><small>입문</small></button></li>
+<li data-level="beginner" style="--i:2"><button type="button" data-story="seven-oclock-bus"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/seven-oclock-bus.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>일곱 시 버스</b><small>입문</small></button></li>
+<li data-level="basic" style="--i:3"><button type="button" data-story="little-red-riding-hood"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/little-red-riding-hood.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>빨간 모자</b><small>초급</small></button></li>
+<li data-level="basic" style="--i:4"><button type="button" data-story="urashima-taro"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/urashima-taro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>우라시마 타로</b><small>초급</small></button></li>
+<li data-level="basic" style="--i:5"><button type="button" data-story="ordering-food"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/ordering-food.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>식당에서 음식 주문하는 법</b><small>초급</small></button></li>
+<li data-level="intermediate" style="--i:0"><button type="button" data-story="momotaro"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/momotaro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>모모타로, 복숭아 소년</b><small>중급</small></button></li>
+<li data-level="intermediate" style="--i:1"><button type="button" data-story="emperors-new-clothes"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/emperors-new-clothes.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>임금님의 새 옷</b><small>중급</small></button></li>
+<li data-level="intermediate" style="--i:2"><button type="button" data-story="beauty-and-the-beast"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/beauty-and-the-beast.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>미녀와 야수</b><small>중급</small></button></li>
+<li data-level="advanced" style="--i:3"><button type="button" data-story="the-necklace"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/the-necklace.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>목걸이</b><small>고급</small></button></li>
+<li data-level="advanced" style="--i:4"><button type="button" data-story="octopus-color"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/octopus-color.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>문어는 어떻게 색을 바꿀까요</b><small>고급</small></button></li>
+<li data-level="advanced" style="--i:5"><button type="button" data-story="why-reading-helps"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/why-reading-helps.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>읽기가 언어 공부에 도움이 되는 이유</b><small>고급</small></button></li>
 </ul>
 </div>
 <dialog class="opened" aria-labelledby="opened-title">
 <div class="book" dir="ltr">
+<i class="cloth"></i>
 <div class="leaf">
-<div class="opening"><h3 id="opened-title"></h3><p></p></div>
+<div class="opening"><p class="kicker" lang="ko" dir="auto"><b></b> · <span></span></p><h3 id="opened-title"></h3><p class="passage"></p></div>
+<p class="chosen" aria-hidden="true"></p>
 <div class="languages" role="group" aria-label="책의 언어">
 <button type="button" data-language="en" aria-pressed="true"><img src="../assets/flags/us.svg" alt="" width="24" height="24"><span lang="en">English</span></button>
 <button type="button" data-language="es" aria-pressed="false"><img src="../assets/flags/es.svg" alt="" width="24" height="24"><span lang="es">Español</span></button>
@@ -158,9 +160,10 @@
 <button type="button" data-language="hi" aria-pressed="false"><img src="../assets/flags/in.svg" alt="" width="24" height="24"><span lang="hi">हिन्दी</span></button>
 <button type="button" data-language="ar" aria-pressed="false"><img src="../assets/flags/arab-league.svg" alt="" width="24" height="24"><span lang="ar">العربية</span></button>
 </div>
-<p class="more" dir="auto">이어지는 내용은 앱에서 읽어요.</p>
+<div class="onward"><p class="more" dir="auto">이어지는 내용은 앱에서 읽어요.</p><a class="button" href="#testar">테스트 참여하기</a></div>
 </div>
-<div class="turn"><img class="front" alt="" width="400" height="571"><img class="back" alt="" width="400" height="571"></div>
+<div class="turn"><i class="cloth"></i><img class="front" alt="" width="400" height="571"><img class="back" alt="" width="400" height="571"><i class="fold"></i></div>
+<div class="sheet" inert><div class="leaf"></div><img class="back" alt="" width="400" height="571"><i class="fold"></i></div>
 <button type="button" class="close" aria-label="책 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </dialog>

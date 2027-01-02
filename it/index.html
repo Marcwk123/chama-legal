@@ -121,30 +121,32 @@
 <h2>56 storie e articoli in ogni lingua</h2>
 <p class="lead">Fiabe classiche, favole, storie originali e testi di tutti i giorni, in quattro livelli. Apri un libro e leggi l’inizio.</p>
 <ul class="levels">
-<li data-level="beginner"><b>Principiante</b> 14 titoli</li>
-<li data-level="basic"><b>Base</b> 14 titoli</li>
-<li data-level="intermediate"><b>Intermedio</b> 16 titoli</li>
-<li data-level="advanced"><b>Avanzato</b> 12 titoli</li>
+<li data-level="beginner"><button type="button" aria-pressed="false"><b>Principiante</b> <span>14 titoli</span></button></li>
+<li data-level="basic"><button type="button" aria-pressed="false"><b>Base</b> <span>14 titoli</span></button></li>
+<li data-level="intermediate"><button type="button" aria-pressed="false"><b>Intermedio</b> <span>16 titoli</span></button></li>
+<li data-level="advanced"><button type="button" aria-pressed="false"><b>Avanzato</b> <span>12 titoli</span></button></li>
 </ul>
 <ul class="shelf">
-<li><button type="button" data-story="goldilocks"><span class="cover"><img src="../assets/covers/goldilocks.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>Riccioli d’oro e i tre orsi</b><small data-level="beginner">Principiante</small></button></li>
-<li><button type="button" data-story="gingerbread-boy"><span class="cover"><img src="../assets/covers/gingerbread-boy.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>L’omino di pan di zenzero</b><small data-level="beginner">Principiante</small></button></li>
-<li><button type="button" data-story="seven-oclock-bus"><span class="cover"><img src="../assets/covers/seven-oclock-bus.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>L'autobus delle sette</b><small data-level="beginner">Principiante</small></button></li>
-<li><button type="button" data-story="little-red-riding-hood"><span class="cover"><img src="../assets/covers/little-red-riding-hood.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>Cappuccetto Rosso</b><small data-level="basic">Base</small></button></li>
-<li><button type="button" data-story="urashima-taro"><span class="cover"><img src="../assets/covers/urashima-taro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>Urashima Taro</b><small data-level="basic">Base</small></button></li>
-<li><button type="button" data-story="ordering-food"><span class="cover"><img src="../assets/covers/ordering-food.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>Come ordinare al ristorante</b><small data-level="basic">Base</small></button></li>
-<li><button type="button" data-story="momotaro"><span class="cover"><img src="../assets/covers/momotaro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>Momotaro, il bambino della pesca</b><small data-level="intermediate">Intermedio</small></button></li>
-<li><button type="button" data-story="emperors-new-clothes"><span class="cover"><img src="../assets/covers/emperors-new-clothes.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>I vestiti nuovi del re</b><small data-level="intermediate">Intermedio</small></button></li>
-<li><button type="button" data-story="beauty-and-the-beast"><span class="cover"><img src="../assets/covers/beauty-and-the-beast.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>La Bella e la Bestia</b><small data-level="intermediate">Intermedio</small></button></li>
-<li><button type="button" data-story="the-necklace"><span class="cover"><img src="../assets/covers/the-necklace.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>La collana</b><small data-level="advanced">Avanzato</small></button></li>
-<li><button type="button" data-story="octopus-color"><span class="cover"><img src="../assets/covers/octopus-color.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>Come il polpo cambia colore</b><small data-level="advanced">Avanzato</small></button></li>
-<li><button type="button" data-story="why-reading-helps"><span class="cover"><img src="../assets/covers/why-reading-helps.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>Perché leggere aiuta a imparare una lingua</b><small data-level="advanced">Avanzato</small></button></li>
+<li data-level="beginner" style="--i:0"><button type="button" data-story="goldilocks"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/goldilocks.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>Riccioli d’oro e i tre orsi</b><small>Principiante</small></button></li>
+<li data-level="beginner" style="--i:1"><button type="button" data-story="gingerbread-boy"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/gingerbread-boy.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>L’omino di pan di zenzero</b><small>Principiante</small></button></li>
+<li data-level="beginner" style="--i:2"><button type="button" data-story="seven-oclock-bus"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/seven-oclock-bus.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>L'autobus delle sette</b><small>Principiante</small></button></li>
+<li data-level="basic" style="--i:3"><button type="button" data-story="little-red-riding-hood"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/little-red-riding-hood.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>Cappuccetto Rosso</b><small>Base</small></button></li>
+<li data-level="basic" style="--i:4"><button type="button" data-story="urashima-taro"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/urashima-taro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>Urashima Taro</b><small>Base</small></button></li>
+<li data-level="basic" style="--i:5"><button type="button" data-story="ordering-food"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/ordering-food.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>Come ordinare al ristorante</b><small>Base</small></button></li>
+<li data-level="intermediate" style="--i:0"><button type="button" data-story="momotaro"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/momotaro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>Momotaro, il bambino della pesca</b><small>Intermedio</small></button></li>
+<li data-level="intermediate" style="--i:1"><button type="button" data-story="emperors-new-clothes"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/emperors-new-clothes.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>I vestiti nuovi del re</b><small>Intermedio</small></button></li>
+<li data-level="intermediate" style="--i:2"><button type="button" data-story="beauty-and-the-beast"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/beauty-and-the-beast.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>La Bella e la Bestia</b><small>Intermedio</small></button></li>
+<li data-level="advanced" style="--i:3"><button type="button" data-story="the-necklace"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/the-necklace.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>La collana</b><small>Avanzato</small></button></li>
+<li data-level="advanced" style="--i:4"><button type="button" data-story="octopus-color"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/octopus-color.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>Come il polpo cambia colore</b><small>Avanzato</small></button></li>
+<li data-level="advanced" style="--i:5"><button type="button" data-story="why-reading-helps"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/why-reading-helps.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>Perché leggere aiuta a imparare una lingua</b><small>Avanzato</small></button></li>
 </ul>
 </div>
 <dialog class="opened" aria-labelledby="opened-title">
 <div class="book" dir="ltr">
+<i class="cloth"></i>
 <div class="leaf">
-<div class="opening"><h3 id="opened-title"></h3><p></p></div>
+<div class="opening"><p class="kicker" lang="it" dir="auto"><b></b> · <span></span></p><h3 id="opened-title"></h3><p class="passage"></p></div>
+<p class="chosen" aria-hidden="true"></p>
 <div class="languages" role="group" aria-label="Lingua del libro">
 <button type="button" data-language="en" aria-pressed="true"><img src="../assets/flags/us.svg" alt="" width="24" height="24"><span lang="en">English</span></button>
 <button type="button" data-language="es" aria-pressed="false"><img src="../assets/flags/es.svg" alt="" width="24" height="24"><span lang="es">Español</span></button>
@@ -158,9 +160,10 @@
 <button type="button" data-language="hi" aria-pressed="false"><img src="../assets/flags/in.svg" alt="" width="24" height="24"><span lang="hi">हिन्दी</span></button>
 <button type="button" data-language="ar" aria-pressed="false"><img src="../assets/flags/arab-league.svg" alt="" width="24" height="24"><span lang="ar">العربية</span></button>
 </div>
-<p class="more" dir="auto">Continua nell’app.</p>
+<div class="onward"><p class="more" dir="auto">Continua nell’app.</p><a class="button" href="#testar">Voglio provare</a></div>
 </div>
-<div class="turn"><img class="front" alt="" width="400" height="571"><img class="back" alt="" width="400" height="571"></div>
+<div class="turn"><i class="cloth"></i><img class="front" alt="" width="400" height="571"><img class="back" alt="" width="400" height="571"><i class="fold"></i></div>
+<div class="sheet" inert><div class="leaf"></div><img class="back" alt="" width="400" height="571"><i class="fold"></i></div>
 <button type="button" class="close" aria-label="Chiudi il libro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </dialog>

@@ -216,14 +216,53 @@
     addEventListener("load", () => loadPictures(hero));
   };
 
-  /** The shelf: a cover taken off it opens, and the story starts on the right page. */
+  /** The shelf: its books land on the boards, and a level's button lights that level's books. */
   const startShelf = () => {
+    const shelf = document.querySelector(".shelf");
+    const books = [...shelf.children];
+    const levels = [...document.querySelectorAll(".levels button")];
+
+    // Not if it's already in sight: what was there would go away to come back.
+    if (!still.matches && shelf.getBoundingClientRect().top > innerHeight) {
+      for (const book of books) book.classList.add("is-before");
+      // Each board when it comes into sight; on a phone, where they are all on one, the first brings every book.
+      for (const book of books) {
+        whenNear(book, "0px 0px -10%", () => {
+          for (const each of books) if (each.offsetTop === book.offsetTop) each.classList.replace("is-before", "is-landing");
+        });
+      }
+    }
+
+    const light = (button) => {
+      const level = button.getAttribute("aria-pressed") === "true" ? null : button.parentElement.dataset.level;
+      for (const each of levels) each.setAttribute("aria-pressed", String(level !== null && each === button));
+      for (const book of books) book.classList.toggle("is-dim", level !== null && book.dataset.level !== level);
+      const first = books.find((book) => book.dataset.level === level);
+      if (!first) return;
+      // Where the shelf slides, it goes to the level's first book.
+      const from = shelf.getBoundingClientRect();
+      const to = first.getBoundingClientRect();
+      const room = parseFloat(getComputedStyle(shelf).paddingInlineStart);
+      const left = document.dir === "rtl" ? to.right - from.right + room : to.left - from.left - room;
+      shelf.scrollBy({ left, behavior: still.matches ? "auto" : "smooth" });
+    };
+    for (const button of levels) button.addEventListener("click", () => light(button));
+  };
+
+  /** A book of the shelf: its cover opens, and the story starts on the right page. */
+  const startBook = () => {
     const dialog = document.querySelector(".opened");
     const book = dialog.querySelector(".book");
-    const opening = dialog.querySelector(".opening");
-    const [front, back] = dialog.querySelectorAll(".turn img");
-    const languages = [...dialog.querySelectorAll(".languages button")];
+    const leaf = book.querySelector(".leaf");
+    const opening = leaf.querySelector(".opening");
+    const kicker = opening.querySelector(".kicker");
+    const chosen = leaf.querySelector(".chosen");
+    const languages = [...leaf.querySelectorAll(".languages button")];
+    const pictures = [...book.querySelectorAll("img.front, img.back")];
+    const lid = book.querySelector(".turn");
+    const sheet = book.querySelector(".sheet");
     const FLIGHT = { duration: 560, easing: "cubic-bezier(.3, .7, .2, 1)" };
+    const TURN = { duration: 900, easing: "cubic-bezier(.45, .05, .25, 1)" };
     let story = null;
     let cover = null;
     let busy = false;
@@ -236,14 +275,33 @@
       opening.lang = page.lang;
       opening.dir = page.dir;
       opening.querySelector("h3").textContent = title;
-      opening.querySelector("p").textContent = text;
+      opening.querySelector(".passage").textContent = text;
       opening.scrollTop = 0;
+      chosen.lang = page.lang;
+      chosen.textContent = button.textContent;
+    };
+
+    const settle = () => {
+      for (const turning of sheet.getAnimations()) turning.cancel();
+    };
+    /** The page that was there turns, and the same story in another language is under it. */
+    const turnTo = (button) => {
+      if (button.dataset.language === language) return;
+      settle();
+      const turned = leaf.cloneNode(true);
+      turned.querySelector("h3").removeAttribute("id");
+      sheet.querySelector(".leaf").replaceWith(turned);
+      turned.querySelector(".opening").scrollTop = opening.scrollTop;
+      read(button);
+      if (still.matches) return;
+      const shown = { visibility: "visible" };
+      sheet.animate([{ ...shown, transform: "none" }, { ...shown, transform: "rotateY(-180deg)" }], TURN);
     };
 
     /** From the book's place on the screen to the cover's on the shelf. */
     const shelved = () => {
       const from = book.getBoundingClientRect();
-      const to = cover.querySelector(".cover img").getBoundingClientRect();
+      const to = cover.querySelector(".tome").getBoundingClientRect();
       return { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width}, ${to.height / from.height})` };
     };
 
@@ -252,18 +310,31 @@
       busy = true;
       cover = button;
       story = button.dataset.story;
-      const small = button.querySelector(".cover img").src;
-      front.src = back.src = small;
+      const small = button.querySelector("img").src;
+      const show = (source) => {
+        for (const picture of pictures) picture.src = source;
+      };
+      show(small);
       // The larger picture takes the small one's place once it's here.
       const large = new Image();
       large.src = small.replace("/covers/", "/covers/open/");
       large.decode().then(() => {
-        if (cover === button) front.src = back.src = large.src;
+        if (cover === button) show(large.src);
       }, () => {});
-      read(languages.find((each) => each.dataset.language === language));
+      book.dataset.level = button.parentElement.dataset.level;
+      kicker.querySelector("b").textContent = button.querySelector("small").textContent;
+      kicker.querySelector("span").textContent = button.querySelector("b").textContent;
+      const last = languages.find((each) => each.dataset.language === language);
+      read(last);
+      dialog.classList.remove("is-closing", "is-leaving");
       dialog.showModal();
+      last.focus();
       button.classList.add("is-out");
-      if (!still.matches) await book.animate([shelved(), { transform: "none" }], FLIGHT).finished;
+      if (!still.matches) {
+        // Its cover may be a little open already, under the mouse.
+        lid.animate([{ transform: getComputedStyle(button.querySelector(".lid")).transform }, { transform: "none" }], FLIGHT);
+        await book.animate([shelved(), { transform: "none" }], FLIGHT).finished;
+      }
       book.classList.add("is-open");
       busy = false;
     };
@@ -271,7 +342,9 @@
     const close = async () => {
       if (busy) return;
       busy = true;
+      settle();
       book.classList.remove("is-open");
+      dialog.classList.add("is-closing");
       if (!still.matches) {
         await wait(520);
         await book.animate([{ transform: "none" }, shelved()], { ...FLIGHT, duration: 420 }).finished;
@@ -282,7 +355,14 @@
     };
 
     for (const button of document.querySelectorAll(".shelf button")) button.addEventListener("click", () => open(button));
-    for (const button of languages) button.addEventListener("click", () => read(button));
+    for (const button of languages) button.addEventListener("click", () => turnTo(button));
+    // To the invitation: the page goes there by itself, with the book out of its way.
+    leaf.querySelector(".button").addEventListener("click", () => {
+      dialog.classList.add("is-leaving");
+      dialog.close();
+      book.classList.remove("is-open");
+      cover.classList.remove("is-out");
+    });
     dialog.querySelector(".close").addEventListener("click", close);
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) close();
@@ -515,6 +595,7 @@
 
   startHero();
   startShelf();
+  startBook();
   startTrail();
   startPhone();
   startClosing();

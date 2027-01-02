@@ -121,30 +121,32 @@
 <h2>56 قصة ومقالًا في كل لغة</h2>
 <p class="lead">حكايات كلاسيكية، وأخرى على ألسنة الحيوانات، وقصص أصلية، ونصوص من الحياة اليومية، في أربعة مستويات. افتح كتابًا واقرأ بدايته.</p>
 <ul class="levels">
-<li data-level="beginner"><b>مبتدئ</b> (14)</li>
-<li data-level="basic"><b>أساسي</b> (14)</li>
-<li data-level="intermediate"><b>متوسط</b> (16)</li>
-<li data-level="advanced"><b>متقدم</b> (12)</li>
+<li data-level="beginner"><button type="button" aria-pressed="false"><b>مبتدئ</b> <span>(14)</span></button></li>
+<li data-level="basic"><button type="button" aria-pressed="false"><b>أساسي</b> <span>(14)</span></button></li>
+<li data-level="intermediate"><button type="button" aria-pressed="false"><b>متوسط</b> <span>(16)</span></button></li>
+<li data-level="advanced"><button type="button" aria-pressed="false"><b>متقدم</b> <span>(12)</span></button></li>
 </ul>
 <ul class="shelf">
-<li><button type="button" data-story="goldilocks"><span class="cover"><img src="../assets/covers/goldilocks.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>ذَاتُ الشَّعْرِ الذَّهَبِيِّ وَالدِّبَبَةُ الثَّلَاثَةُ</b><small data-level="beginner">مبتدئ</small></button></li>
-<li><button type="button" data-story="gingerbread-boy"><span class="cover"><img src="../assets/covers/gingerbread-boy.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>صَبِيُّ الزَّنْجَبِيلِ</b><small data-level="beginner">مبتدئ</small></button></li>
-<li><button type="button" data-story="seven-oclock-bus"><span class="cover"><img src="../assets/covers/seven-oclock-bus.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>حَافِلَةُ السَّاعَةِ السَّابِعَةِ</b><small data-level="beginner">مبتدئ</small></button></li>
-<li><button type="button" data-story="little-red-riding-hood"><span class="cover"><img src="../assets/covers/little-red-riding-hood.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>ذَاتُ القُبَّعَةِ الحَمْرَاءِ</b><small data-level="basic">أساسي</small></button></li>
-<li><button type="button" data-story="urashima-taro"><span class="cover"><img src="../assets/covers/urashima-taro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>أُورَاشِيمَا تَارُو</b><small data-level="basic">أساسي</small></button></li>
-<li><button type="button" data-story="ordering-food"><span class="cover"><img src="../assets/covers/ordering-food.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>كَيْفَ تَطْلُبُ الطَّعَامَ فِي مَطْعَمٍ</b><small data-level="basic">أساسي</small></button></li>
-<li><button type="button" data-story="momotaro"><span class="cover"><img src="../assets/covers/momotaro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>مُومُوتَارُو، فَتَى الخَوْخَةِ</b><small data-level="intermediate">متوسط</small></button></li>
-<li><button type="button" data-story="emperors-new-clothes"><span class="cover"><img src="../assets/covers/emperors-new-clothes.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>ثِيَابُ المَلِكِ الجَدِيدَةُ</b><small data-level="intermediate">متوسط</small></button></li>
-<li><button type="button" data-story="beauty-and-the-beast"><span class="cover"><img src="../assets/covers/beauty-and-the-beast.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>الحَسْنَاءُ وَالوَحْشُ</b><small data-level="intermediate">متوسط</small></button></li>
-<li><button type="button" data-story="the-necklace"><span class="cover"><img src="../assets/covers/the-necklace.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>العِقْدُ</b><small data-level="advanced">متقدم</small></button></li>
-<li><button type="button" data-story="octopus-color"><span class="cover"><img src="../assets/covers/octopus-color.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>كَيْفَ يُغَيِّرُ الأُخْطُبُوطُ لَوْنَهُ</b><small data-level="advanced">متقدم</small></button></li>
-<li><button type="button" data-story="why-reading-helps"><span class="cover"><img src="../assets/covers/why-reading-helps.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i></span><b>لِمَاذَا تُسَاعِدُكَ القِرَاءَةُ عَلَى تَعَلُّمِ لُغَةٍ</b><small data-level="advanced">متقدم</small></button></li>
+<li data-level="beginner" style="--i:0"><button type="button" data-story="goldilocks"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/goldilocks.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>ذَاتُ الشَّعْرِ الذَّهَبِيِّ وَالدِّبَبَةُ الثَّلَاثَةُ</b><small>مبتدئ</small></button></li>
+<li data-level="beginner" style="--i:1"><button type="button" data-story="gingerbread-boy"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/gingerbread-boy.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>صَبِيُّ الزَّنْجَبِيلِ</b><small>مبتدئ</small></button></li>
+<li data-level="beginner" style="--i:2"><button type="button" data-story="seven-oclock-bus"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/seven-oclock-bus.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>حَافِلَةُ السَّاعَةِ السَّابِعَةِ</b><small>مبتدئ</small></button></li>
+<li data-level="basic" style="--i:3"><button type="button" data-story="little-red-riding-hood"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/little-red-riding-hood.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>ذَاتُ القُبَّعَةِ الحَمْرَاءِ</b><small>أساسي</small></button></li>
+<li data-level="basic" style="--i:4"><button type="button" data-story="urashima-taro"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/urashima-taro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>أُورَاشِيمَا تَارُو</b><small>أساسي</small></button></li>
+<li data-level="basic" style="--i:5"><button type="button" data-story="ordering-food"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/ordering-food.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>كَيْفَ تَطْلُبُ الطَّعَامَ فِي مَطْعَمٍ</b><small>أساسي</small></button></li>
+<li data-level="intermediate" style="--i:0"><button type="button" data-story="momotaro"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/momotaro.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>مُومُوتَارُو، فَتَى الخَوْخَةِ</b><small>متوسط</small></button></li>
+<li data-level="intermediate" style="--i:1"><button type="button" data-story="emperors-new-clothes"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/emperors-new-clothes.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>ثِيَابُ المَلِكِ الجَدِيدَةُ</b><small>متوسط</small></button></li>
+<li data-level="intermediate" style="--i:2"><button type="button" data-story="beauty-and-the-beast"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/beauty-and-the-beast.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>الحَسْنَاءُ وَالوَحْشُ</b><small>متوسط</small></button></li>
+<li data-level="advanced" style="--i:3"><button type="button" data-story="the-necklace"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/the-necklace.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>العِقْدُ</b><small>متقدم</small></button></li>
+<li data-level="advanced" style="--i:4"><button type="button" data-story="octopus-color"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/octopus-color.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>كَيْفَ يُغَيِّرُ الأُخْطُبُوطُ لَوْنَهُ</b><small>متقدم</small></button></li>
+<li data-level="advanced" style="--i:5"><button type="button" data-story="why-reading-helps"><span class="cover"><span class="tome"><i class="sheets"></i><span class="lid"><img src="../assets/covers/why-reading-helps.webp" alt="" width="400" height="571" loading="lazy"><i class="spine"></i><i class="ribbon"></i></span></span></span><b>لِمَاذَا تُسَاعِدُكَ القِرَاءَةُ عَلَى تَعَلُّمِ لُغَةٍ</b><small>متقدم</small></button></li>
 </ul>
 </div>
 <dialog class="opened" aria-labelledby="opened-title">
 <div class="book" dir="ltr">
+<i class="cloth"></i>
 <div class="leaf">
-<div class="opening"><h3 id="opened-title"></h3><p></p></div>
+<div class="opening"><p class="kicker" lang="ar" dir="auto"><b></b> · <span></span></p><h3 id="opened-title"></h3><p class="passage"></p></div>
+<p class="chosen" aria-hidden="true"></p>
 <div class="languages" role="group" aria-label="لغة الكتاب">
 <button type="button" data-language="en" aria-pressed="true"><img src="../assets/flags/us.svg" alt="" width="24" height="24"><span lang="en">English</span></button>
 <button type="button" data-language="es" aria-pressed="false"><img src="../assets/flags/es.svg" alt="" width="24" height="24"><span lang="es">Español</span></button>
@@ -158,9 +160,10 @@
 <button type="button" data-language="ko" aria-pressed="false"><img src="../assets/flags/kr.svg" alt="" width="24" height="24"><span lang="ko">한국어</span></button>
 <button type="button" data-language="hi" aria-pressed="false"><img src="../assets/flags/in.svg" alt="" width="24" height="24"><span lang="hi">हिन्दी</span></button>
 </div>
-<p class="more" dir="auto">البقية في التطبيق.</p>
+<div class="onward"><p class="more" dir="auto">البقية في التطبيق.</p><a class="button" href="#testar">أريد أن أجرب</a></div>
 </div>
-<div class="turn"><img class="front" alt="" width="400" height="571"><img class="back" alt="" width="400" height="571"></div>
+<div class="turn"><i class="cloth"></i><img class="front" alt="" width="400" height="571"><img class="back" alt="" width="400" height="571"><i class="fold"></i></div>
+<div class="sheet" inert><div class="leaf"></div><img class="back" alt="" width="400" height="571"><i class="fold"></i></div>
 <button type="button" class="close" aria-label="إغلاق الكتاب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 </dialog>

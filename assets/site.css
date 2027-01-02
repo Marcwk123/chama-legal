@@ -15,12 +15,12 @@
   /* What only the day has, and only the night. */
   --day: block; --night: none;
   --dots: #11131b57;
-  --board-top: #f0b06a; --board: linear-gradient(#dc8f45, #b8692a); --board-foot: #93501d; --page-edge: #d8c7ad; --lift: 0 10px 18px -6px #6b3a1059;
+  --board-top: #f0b06a; --board: linear-gradient(#dc8f45, #b8692a); --board-foot: #93501d; --page-edge: #d8c7ad; --lift: 0 10px 18px -6px #6b3a1059; --wall: #ffc97f7a;
   /* The app's color for each level. */
   --beginner: #187a50; --basic: #2563c9; --intermediate: #6d3fd0; --advanced: #c2500c;
   --stone: #cdd0dc; --stone-side: #9a9eb4; --stone-text: #5f6275;
   --edge: linear-gradient(100deg, #6a5c54, #2a2320 12% 88%, #574a43); --edge-rim: #a08c80; --lamp: radial-gradient(closest-side, #ffb35a75, #ffb35a2b 55%, #ffb35a00);
-  --tile: #fff1e0; --tile-line: #f0cfa6;
+  --tile: #fff1e0; --tile-line: #f0cfa6; --pill: #ffffff; --pill-line: #e3d9cb;
   /* The page's ground, also where a section has another. */
   --page: var(--bg); --header: 4.25rem;
   --pad: max(1.25rem, 4vw, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -38,11 +38,11 @@
     --glow: radial-gradient(closest-side, #ffa72661, #ff6a1a2e 50%, #ff6a1a00);
     --day: none; --night: block;
     --dots: #f7f7fc5e;
-    --board-top: #ffc277; --board: linear-gradient(#8a5225, #5a3213); --board-foot: #2f1a0a; --page-edge: #cbbba2; --lift: 0 12px 20px -6px #000c;
+    --board-top: #ffc277; --board: linear-gradient(#8a5225, #5a3213); --board-foot: #2f1a0a; --page-edge: #cbbba2; --lift: 0 12px 20px -6px #000c; --wall: #ff9a3d3d;
     --beginner: #39c98a; --basic: #6fa3ff; --intermediate: #a48cff; --advanced: #ff9f4d;
     --stone: #4a4f6b; --stone-side: #2e3249; --stone-text: #c5c8d6;
     --edge: linear-gradient(100deg, #6b7196, #2b2f48 12% 88%, #565b7d); --edge-rim: #7f86ad; --lamp: radial-gradient(closest-side, #ff8a244d, #ff6a1a1f 55%, #ff6a1a00);
-    --tile: #2a1f26; --tile-line: #5a3a2a;
+    --tile: #2a1f26; --tile-line: #5a3a2a; --pill: #1b1e30; --pill-line: #343a5c;
   }
 }
 
@@ -204,60 +204,139 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .small { margin: 0; font-size: .875rem; color: var(--muted); }
 
-/* The shelf. Each row of covers stands on a board; the name is under it. */
-.levels { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: 0 0 1.875rem; padding: 0; list-style: none; }
-.levels li { white-space: nowrap; }
-.levels li::before { content: ""; display: inline-block; width: .75rem; height: .75rem; margin-inline-end: .5rem; border-radius: 50%; background: var(--level); }
+/* The shelf. Each row of books stands on a board; the name is under it. */
+/* A level's button lights its books. Over the shelf's light, which comes up to here. */
+.levels { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.875rem; padding: 0; list-style: none; }
+.levels button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .25rem 1rem .25rem .8125rem; border: 0; border-radius: 1.375rem; background: var(--pill); box-shadow: inset 0 0 0 1px var(--pill-line); color: var(--body); transition: background-color .2s, box-shadow .2s; }
+.levels button::before { content: ""; flex: none; width: .75rem; height: .75rem; border-radius: 50%; background: var(--level); }
+.levels button[aria-pressed="true"] { background: color-mix(in srgb, var(--level) 22%, var(--card)); box-shadow: inset 0 0 0 2px var(--level); color: var(--text); }
 [data-level="beginner"] { --level: var(--beginner); }
 [data-level="basic"] { --level: var(--basic); }
 [data-level="intermediate"] { --level: var(--intermediate); }
 [data-level="advanced"] { --level: var(--advanced); }
 .levels b { color: var(--text); font-weight: 600; }
-.shelf { --gap: 1.375rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.875rem var(--gap); margin: 0; padding: 0; list-style: none; }
-.shelf button { display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; background: none; text-align: start; }
+.shelf { --gap: 1.375rem; position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.875rem var(--gap); margin: 0; padding: 0; list-style: none; }
+/* The light on the wall behind each row */
+.shelf::before { content: ""; position: absolute; z-index: -1; inset: -4.5rem -2rem 0; background: radial-gradient(50% 26% at 50% 26%, var(--wall), #0000), radial-gradient(50% 26% at 50% 74%, var(--wall), #0000); }
+.shelf button { --up: 0; display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; background: none; text-align: start; }
 /* The level comes before the name, so a long name doesn't push it down. */
 .shelf small { order: 1; display: flex; align-items: center; gap: .375rem; margin-bottom: .125rem; color: var(--level); font-weight: 600; font-size: .8125rem; }
 .shelf small::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--level); }
 .shelf b { order: 2; color: var(--text); font-weight: 600; font-size: .9375rem; line-height: 1.35; }
-.cover { position: relative; display: block; width: 100%; margin-bottom: 1.75rem; perspective: 900px; }
-/* The pages: their edge, and what shows when the cover starts to open. */
-.cover::before { content: ""; position: absolute; inset: 1.4% -.3125rem 1% 0; border-radius: 4px .5rem .5rem 4px; background: repeating-linear-gradient(90deg, #0000 0 2px, #0000001f 2px 3px), linear-gradient(90deg, #d9cab2, #fffbf5 14% 96%, var(--page-edge)); box-shadow: var(--lift); }
-/* The board, which the phone stands on too. */
-.cover::after, .device::after { content: ""; position: absolute; inset: 100% calc(var(--gap) / -2) auto; height: .875rem; background: linear-gradient(var(--board-top) 2px, #0000 0), linear-gradient(#0000 calc(100% - 2px), var(--board-foot) 0), var(--board); box-shadow: 0 14px 22px -4px #0006; }
-.shelf li:first-child .cover::after { border-start-start-radius: 4px; border-end-start-radius: 4px; }
-.cover img { position: relative; width: 100%; aspect-ratio: 7 / 10; object-fit: cover; border-radius: 5px .75rem .75rem 5px; box-shadow: 0 0 0 1px #0000002e; }
+.shelf :is(.tome, b, small) { transition: opacity .3s, transform .4s var(--out); }
+.shelf .is-dim:not(:hover, :focus-within) :is(.tome, b, small) { opacity: .2; }
+.cover { position: relative; display: block; width: 100%; margin-bottom: 2.125rem; }
+/* The board: one for the whole row, hung from its first book. The phone stands on one too. */
+.shelf li:nth-child(6n + 1) .cover::after, .device::after { content: ""; position: absolute; inset: 100% -1rem auto; height: 1.125rem; border-radius: 5px; background: linear-gradient(var(--board-top) 2px, #0000 0), linear-gradient(#0000 calc(100% - 3px), var(--board-foot) 0), repeating-linear-gradient(91deg, #0000 0 2.1rem, #0000001c 2.2rem 2.5rem, #0000 2.7rem 5.3rem, #ffffff12 5.5rem 6rem, #0000 6.2rem 7.4rem), var(--board); box-shadow: 0 14px 22px -4px #0006; }
+.shelf li:nth-child(6n + 1) .cover::after { inset-inline-end: calc(-5 * (100% + var(--gap)) - 1rem); }
+/* The book: its pages, and the lid over them. With --up it comes off the board, over its shadow, and the lid opens. */
+.tome { position: relative; z-index: 1; display: block; perspective: 900px; transform: translateY(calc(var(--up) * -.625rem)) scale(calc(1 + var(--up) * .035)); }
+.tome::after { content: ""; position: absolute; z-index: -1; inset: auto 2% -.3125rem; height: .625rem; border-radius: 50%; background: #0009; filter: blur(4px); opacity: calc(var(--up) * .7); transform: translateY(calc(var(--up) * .625rem)); transition: opacity .3s, transform .4s var(--out); }
+.sheets { position: absolute; inset: 1.4% -.3125rem 1% 0; border-radius: 4px .5rem .5rem 4px; background: repeating-linear-gradient(90deg, #0000 0 2px, #0000001f 2px 3px), linear-gradient(90deg, #d9cab2, #fffbf5 14% 96%, var(--page-edge)); box-shadow: var(--lift); }
+/* The lines of the first page */
+.sheets::before { content: ""; position: absolute; inset: 12% 12% 14% 16%; opacity: var(--up); background: repeating-linear-gradient(#0000 0 .5rem, #6b56407a .5rem .625rem); }
+.lid { position: relative; display: block; transform-origin: 0 50%; transform: rotateY(calc(var(--up) * -42deg)); transition: transform .4s var(--out); }
+.lid img { width: 100%; aspect-ratio: 7 / 10; object-fit: cover; border-radius: 5px .75rem .75rem 5px; box-shadow: 0 0 0 1px #0000002e; }
 /* The light on the cover, and the fold beside its spine. */
 .spine { position: absolute; inset: 0; border-radius: 5px .75rem .75rem 5px; background: linear-gradient(90deg, #0006, #ffffff3d 1.6%, #ffffff14 4.4%, #0000004d 5.4%, #0000001f 7%, #0000 10%), linear-gradient(115deg, #ffffff2e, #fff0 34%); box-shadow: inset 0 1px 0 #ffffff40; }
-.cover :is(img, .spine) { transform-origin: 0 50%; transition: transform .4s var(--out); }
-.shelf button:focus-visible .cover :is(img, .spine) { transform: rotateY(-22deg); }
-@media (hover: hover) { .shelf button:hover .cover :is(img, .spine) { transform: rotateY(-22deg); } }
-.shelf .is-out .cover :is(img, .spine), .shelf .is-out .cover::before { visibility: hidden; }
+/* In the level's color */
+.ribbon { position: absolute; top: -.25rem; right: .75rem; width: 1rem; height: 2.625rem; background: linear-gradient(#0005, #0000 .375rem), linear-gradient(90deg, #ffffff2e, #0000 35% 75%, #0002), var(--level); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - .375rem), 0 100%); }
+.shelf button:focus-visible { --up: 1; }
+@media (hover: hover) {
+  .levels button:hover:not([aria-pressed="true"]) { background: var(--tint); }
+  .shelf button:hover { --up: 1; }
+}
+.is-out .tome { visibility: hidden; }
+/* Before they come into sight, and when they land, one after the other */
+.is-before :is(.tome, b, small) { opacity: 0; }
+.is-landing .tome { animation: land .5s calc(var(--i) * 65ms) backwards; }
+.is-landing :is(b, small) { animation: appear .35s calc(var(--i) * 65ms + .3s) backwards; }
+@keyframes land {
+  from { transform: translateY(-3.25rem) rotate(-3deg); opacity: 0; animation-timing-function: cubic-bezier(.45, 0, .8, .5); }
+  62% { transform: none; opacity: 1; animation-timing-function: ease-out; }
+  78% { transform: translateY(-.25rem); animation-timing-function: ease-in; }
+  to { transform: none; }
+}
 
 /* A book of the shelf, open: its cover turns to the left page, and the story starts on the right one */
 .opened { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: clip; }
 .opened[open] { display: grid; place-items: center; }
-.opened::backdrop { background: #090b16d9; animation: appear .3s; }
+.opened::backdrop { background: radial-gradient(70% 90% at 50% 46%, #5b3318e6, #17100ef2 78%); animation: appear .3s; transition: opacity .35s .45s; }
+.opened.is-closing::backdrop { opacity: 0; }
+/* On its way to the invitation, it only fades. */
+.opened.is-leaving { opacity: 0; transition: opacity .25s, display .25s allow-discrete, overlay .25s allow-discrete; }
 @keyframes appear { from { opacity: 0; } }
-.book { --page: min(24.375rem, 42vw, 66dvh); position: relative; width: var(--page); height: calc(var(--page) * 10 / 7); translate: 50% 0; perspective: 2400px; transform-origin: 0 0; }
-.leaf { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .875rem; padding: 1.875rem 1.625rem 1.25rem 2.125rem; border-radius: 5px 1rem 1rem 5px; background: linear-gradient(90deg, #e4d5bd, #fffbf5 9%); color: #11131b; }
-.opening { flex: 1; min-height: 0; overflow-y: auto; }
-.opening h3 { margin: 0 0 .625rem; color: #a04608; font-size: 1.125rem; line-height: 1.35; }
-.opening p { margin: 0; font-size: 1.25rem; line-height: 1.7; }
-.opening:is(:lang(ar), :lang(hi)) p { line-height: 1.95; }
-.leaf .languages { gap: 0; margin-inline: -.5rem; }
-.leaf .languages button { justify-content: center; width: 2.75rem; padding: 0; background: none; }
-.leaf .languages button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #ff8a24; }
-@media (pointer: fine) { .leaf .languages button { width: 2.25rem; min-height: 2.25rem; } }
+/* As the cover, or taller where the screen is narrow. What is in it follows its size (the @container rules). */
+.book { --page: min(26.5rem, 42vw, 64dvh); container-type: size; position: relative; width: var(--page); height: max(var(--page) * 10 / 7, min(36rem, 100dvh - 3.5rem)); translate: 50% 0; perspective: 2400px; transform-origin: 0 0; }
+/* The paper is light in both themes: the levels' dark colors. */
+.book[data-level="beginner"] { --level: #187a50; }
+.book[data-level="basic"] { --level: #2563c9; }
+.book[data-level="intermediate"] { --level: #6d3fd0; }
+.book[data-level="advanced"] { --level: #c2500c; }
+/* The hard cover around the pages */
+.cloth { position: absolute; inset: -.5625rem -.5625rem -.5625rem 0; border-radius: 4px .875rem .875rem 4px; background: linear-gradient(90deg, #0005, #0000 8%), linear-gradient(#ffffff1f, #0000 20%), #8a5a1e; box-shadow: 0 30px 60px -10px #000b; }
+/* The page, and the edges of the ones under it */
+.leaf { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .875rem; padding: 1.875rem 1.625rem 1.25rem 2.125rem; border-radius: 2px .5rem .5rem 2px; background: linear-gradient(90deg, #b59d7a, #e4d5bd 3%, #f8f0e1 10%, #fffbf5 24%); box-shadow: 1px 0 #cdbb9b, 2px 0 #f6ecda, 3px 0 #cdbb9b, 4px 1px #f6ecda, 5px 1px #cdbb9b, 6px 2px #efe3cd; color: #11131b; }
+/* Under its lid, it can't be touched. */
+.book:not(.is-open) .leaf { pointer-events: none; }
+/* Not in the orange of the chosen language */
+.leaf :focus-visible { outline-color: #11131b; }
+/* A longer text slides, and fades at the foot. */
+.opening { flex: 1; min-height: 0; margin-bottom: -.625rem; padding-bottom: .75rem; overflow-y: auto; mask: linear-gradient(#000 calc(100% - .75rem), #0000); }
+.kicker { margin: 0 0 .5rem; color: #5f6275; font-size: .875rem; line-height: 1.35; }
+.kicker::before { content: ""; display: inline-block; width: .625rem; height: .625rem; margin-inline-end: .5rem; border-radius: 50%; background: var(--level); }
+.kicker b { color: var(--level); font-weight: 600; }
+.opening h3 { margin: 0 0 .875rem; color: #11131b; font-size: 1.5rem; line-height: 1.25; }
+.passage { margin: 0; font-size: 1.1875rem; line-height: 1.65; }
+.passage:is(:lang(ar), :lang(hi)) { line-height: 1.95; }
+/* A capital to begin with, in the scripts that have them */
+.passage:not(:lang(ja), :lang(zh), :lang(ko), :lang(hi), :lang(ar))::first-letter { float: left; margin: .08em .12em 0 0; color: #c2500c; font-size: 3.35em; font-weight: 700; line-height: .78; }
+/* The languages, six in a row, and the chosen one by its name */
+.chosen { margin: 0 0 -.625rem; font-size: .9375rem; font-weight: 600; line-height: 1.4; }
+.leaf .languages { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(2.5rem, 15.5%), 1fr)); gap: 0; margin-inline: -.625rem; }
+.leaf .languages button { justify-content: center; padding: 0; background: none; box-shadow: none; }
+@media (pointer: fine) { .leaf .languages button { min-height: 2.5rem; } }
 .leaf .languages span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.leaf .languages img { box-shadow: 0 0 0 1px #11131b2e; }
-.more { margin: 0; color: #5f6275; font-size: .875rem; }
-.turn { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.45, .05, .25, 1); pointer-events: none; }
+.leaf .languages img { width: 1.75rem; height: 1.75rem; box-shadow: 0 0 0 1px #11131b2e; }
+.leaf .languages [aria-pressed="true"] img { box-shadow: 0 0 0 1px #11131b2e, 0 0 0 3px #fffbf5, 0 0 0 6px #ff8a24; }
+.onward { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem 1rem; padding-top: .875rem; border-top: 1px solid #11131b1f; }
+.more { flex: 1 1 5.5rem; margin: 0; color: #3f4252; font-size: .9375rem; line-height: 1.4; }
+.onward .button { flex: none; margin-inline-start: auto; min-height: 2.875rem; padding-inline: 1.25rem; font-size: .9375rem; }
+/* The lid: the cover on one side and, on the other, the picture on its own page. A page that turns has it too. */
+.turn, .sheet { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; pointer-events: none; }
+.turn { transition: transform .6s cubic-bezier(.45, .05, .25, 1); }
 .is-open .turn { transform: rotateY(-180deg); transition-duration: .95s; }
-.turn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; border-radius: 5px 1rem 1rem 5px; }
-.turn .back { transform: rotateY(180deg); border-radius: 1rem 5px 5px 1rem; }
+.sheet { visibility: hidden; }
+.sheet > *, .turn > :not(.cloth) { backface-visibility: hidden; }
+:is(.turn, .sheet) img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 2px .5rem .5rem 2px; }
+:is(.turn, .sheet) .back { padding: 1rem 1rem 1rem 1.125rem; border-radius: .5rem 2px 2px .5rem; background: #fbf5ea; box-shadow: -1px 0 #cdbb9b, -2px 0 #f6ecda, -3px 0 #cdbb9b, -4px 1px #f6ecda, -5px 1px #cdbb9b, -6px 2px #efe3cd; transform: translateZ(-2px) rotateY(180deg); }
+/* The shade where the two pages meet */
+.fold { position: absolute; inset: 0; background: linear-gradient(270deg, #5a3a1a8c, #5a3a1a33 3%, #0000 11%); transform: translateZ(-3px) rotateY(180deg); }
+.turn .cloth { opacity: 0; transform: translateZ(-1px); transition: opacity .2s .25s; }
+.is-open .turn .cloth { opacity: 1; }
 .close { position: absolute; right: -1rem; top: -1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: #171a2c; box-shadow: 0 0 0 1px #343a5c, 0 8px 20px #0006; color: #f7f7fc; opacity: 0; transition: opacity .3s; }
 .is-open .close { opacity: 1; }
 .close svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+@container (max-height: 35.99rem) or (max-width: 23rem) {
+  .leaf { gap: .625rem; padding-top: 1.25rem; padding-bottom: .75rem; }
+  .kicker { margin-bottom: .25rem; }
+  .opening h3 { margin-bottom: .5rem; font-size: 1.25rem; }
+  .passage { font-size: 1.0625rem; line-height: 1.6; }
+  .onward { column-gap: .75rem; padding-top: .625rem; }
+  .onward .button { min-height: 2.75rem; padding: .25rem 1rem; }
+  .more { font-size: .875rem; line-height: 1.3; }
+}
+/* A phone on its side: the languages in one line */
+@container (max-height: 25.99rem) {
+  .leaf { gap: .375rem; padding-top: .875rem; padding-bottom: .5rem; }
+  .leaf .languages { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .leaf .languages button { width: 2.75rem; }
+  .chosen { display: none; }
+  .kicker { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .opening h3 { margin-bottom: .25rem; font-size: 1.0625rem; }
+  .passage { font-size: 1rem; line-height: 1.55; }
+  .onward { padding-top: .25rem; }
+}
 
 /* The trail: the steps, and the Chama on the app's map. With home.js, the page's scroll makes it climb. */
 .trail { --size: clamp(8rem, 19vw, 12.25rem); }
@@ -544,8 +623,13 @@ th { background: var(--tint); color: var(--text); }
 }
 /* The shelf slides, from side to side. */
 @media (max-width: 55.99em) {
-  .shelf { --gap: 1.125rem; display: flex; gap: var(--gap); overflow-x: auto; margin-inline: calc(-1 * var(--pad)); padding: 2px var(--pad) .75rem; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: thin; scrollbar-color: var(--muted) #0000; }
+  /* Room at the top for the books that land, or come up from the board. The light stays while they slide. */
+  .shelf { --gap: 1.125rem; display: flex; gap: var(--gap); overflow-x: auto; margin: -1.25rem calc(-1 * var(--pad)) 0; padding: 1.25rem var(--pad) .75rem; background: radial-gradient(70% 48% at 50% 48%, var(--wall), #0000); scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: thin; scrollbar-color: var(--muted) #0000; }
+  .shelf::before { display: none; }
   .shelf li { flex: 0 0 clamp(8.25rem, 40vw, 10.5rem); scroll-snap-align: start; }
+  /* All of them on one board */
+  .shelf li:nth-child(n + 2) .cover::after { display: none; }
+  .shelf li:first-child .cover::after { inset-inline: -.625rem calc(-11 * (100% + var(--gap)) - .625rem); }
 }
 
 /* A phone: one thing under the other */
@@ -576,8 +660,15 @@ th { background: var(--tint); color: var(--text); }
   .dawn { --hill: 5rem; }
   .dusk { height: 8rem; }
   .hill.narrow { display: block; }
-  .levels { display: grid; grid-template-columns: max-content max-content; gap: .5rem .875rem; font-size: .875rem; }
-  .levels li::before { margin-inline-end: .375rem; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.5rem, 34%)), 1fr)); }
+  .levels button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 .5rem; width: 100%; min-height: 3.25rem; padding: .375rem .75rem; border-radius: 1rem; text-align: start; line-height: 1.35; }
+  .levels button::before { grid-row: 1 / 3; }
+  .levels b { font-size: clamp(.8125rem, 3.85vw, 1rem); }
+  .levels span { font-size: .8125rem; }
+  /* The left page goes off the screen. */
+  .book { --page: min(21.25rem, 100vw - 3.25rem); height: min(40rem, 100dvh - 3.5rem); translate: 0 0; }
+  .leaf { padding-inline: 1.75rem 1.25rem; }
+  .close { right: -.5rem; }
 
   /* One step at a time, under the map. */
   .stage .wrap { grid-template: auto auto auto / minmax(0, 1fr); }
@@ -616,11 +707,6 @@ th { background: var(--tint); color: var(--text); }
 }
 @media (max-width: 34.99em) {
   .levels { margin-bottom: 1.5rem; }
-  /* The left page goes off the screen. */
-  .book { --page: min(21.25rem, 100vw - 2.75rem); height: min(35rem, 100dvh - 5rem); translate: 0 0; }
-  .leaf { padding: 1.625rem 1.25rem 1rem 1.75rem; }
-  .opening p { font-size: 1.1875rem; }
-  .close { right: -.5rem; }
   .closing { --chama-x: 66%; --size: clamp(9rem, 50vw, 13rem); --hill: 5.625rem; }
   .closing .wrap { padding-block: 4rem calc(var(--hill) + var(--size) * .82 + .5rem); }
   .closing .wrap > * { max-width: none; }
@@ -642,7 +728,6 @@ th { background: var(--tint); color: var(--text); }
 }
 @media (max-width: 23.75em) {
   .device { --scale: .6; }
-  .levels { column-gap: .625rem; font-size: .8125rem; }
 }
 @media (max-width: 22em) {
   :root { --pad: 1rem; }
@@ -651,7 +736,6 @@ th { background: var(--tint); color: var(--text); }
   .brand { gap: .375rem; font-size: 5.4vw; }
   .brand img { width: 12vw; height: 12vw; }
   .stages button { padding-inline: .6875rem; font-size: .875rem; }
-  .levels { display: flex; }
   .device { --scale: .55; }
 }
 
@@ -671,13 +755,9 @@ th { background: var(--tint); color: var(--text); }
   .bar .button { min-height: 2.75rem; }
   .map { height: 28.75rem; }
   .app .wrap { align-items: start; }
-  /* The open book is as tall as the screen, with its languages in one line, to leave room for the story. */
+  /* The open book is as tall as the screen. */
   .book { --page: min(24rem, 43vw); height: min(100dvh - 1.5rem, var(--page) * 10 / 7); }
-  .leaf { gap: .375rem; padding: .875rem 1.25rem .625rem 1.625rem; }
-  .leaf .languages { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .opening h3 { margin-bottom: .25rem; font-size: 1.0625rem; }
-  .opening p { font-size: 1.0625rem; line-height: 1.6; }
-  .more { font-size: .8125rem; }
+  .leaf { padding-inline: 1.625rem 1.25rem; }
   .close { right: -.75rem; top: -.5rem; }
   .closing { --hill: 4.5rem; --size: clamp(8rem, 56svh, 15rem); }
 }
