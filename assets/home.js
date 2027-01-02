@@ -583,14 +583,120 @@
     if (!still.matches) whenNear(phone, "-35% 0px", play);
   };
 
-  /** The last Chama is happy when someone is about to accept the invitation. */
+  /**
+   * The invitation: the Chama jumps from behind its hill, and is happy when someone is about to accept it. Who writes to
+   * us lights the star that was missing from the flame in the sky.
+   */
   const startClosing = () => {
     const closing = document.querySelector(".closing");
-    const pose = poser(closing.querySelector(".chama"));
+    const chama = closing.querySelector(".chama");
     const button = closing.querySelector(".button");
-    for (const event of ["pointerenter", "focus"]) button.addEventListener(event, () => pose("cheering"));
-    for (const event of ["pointerleave", "blur"]) button.addEventListener(event, () => pose("waving", { hop: false }));
+    const flame = closing.querySelector(".flame");
+    // One star is missing from the flame in the sky: the one at the top, which a letter to us lights.
+    const [missing, ...stars] = flame.querySelectorAll(".lit");
+    missing.classList.remove("is-on");
+    flame.classList.replace("is-lit", "is-drawn");
+    const pose = poser(chama);
     whenNear(closing, "60%", () => loadPictures(closing));
+
+    // Not if it's already in sight: what was there would go away to come back.
+    if (!still.matches && closing.getBoundingClientRect().top > innerHeight) {
+      closing.classList.add("is-behind");
+      flame.classList.remove("is-drawn");
+      for (const star of stars) star.classList.remove("is-on");
+      whenNear(flame, "0px 0px -10%", async () => {
+        flame.classList.add("is-drawn");
+        for (const star of stars) {
+          await wait(170);
+          star.classList.add("is-on");
+        }
+      });
+      // On a low screen the hill stays under its edge, with most of the Chama in sight.
+      const under = Math.round(chama.offsetHeight * 0.3);
+      whenNear(closing.querySelector(".firelight"), `0px 0px ${under}px`, async () => {
+        const picture = chama.querySelector(".pose");
+        await Promise.race([picture.decode().catch(() => {}), wait(1500)]);
+        closing.classList.replace("is-behind", "is-jumping");
+      });
+    }
+
+    /** A letter goes from the button to the missing star, by the side of the text; on a phone the flame is under it. */
+    const fly = async () => {
+      const origin = closing.getBoundingClientRect();
+      const from = middle(button.getBoundingClientRect());
+      const to = middle(missing.getBoundingClientRect());
+      const turn = to.y < from.y ? { x: from.x + (to.x - from.x) * 0.78, y: from.y + 10 } : { x: to.x, y: from.y - 10 };
+      const at = (way, axis) => (1 - way) ** 2 * from[axis] + 2 * way * (1 - way) * turn[axis] + way ** 2 * to[axis];
+      const steps = Array.from({ length: 25 }, (_, index) => index / 24);
+      /** `look`: how clear, large and turned it is at each point of the way, from 0 to 1. */
+      const send = async (drawing, name, delay, look) => {
+        const thing = drawing.cloneNode(true);
+        thing.setAttribute("class", name);
+        closing.append(thing);
+        const frames = steps.map((way) => {
+          const { opacity, scale, angle } = look(way);
+          const place = `translate(${at(way, "x") - origin.left}px, ${at(way, "y") - origin.top}px)`;
+          return { opacity, transform: `${place} rotate(${angle}deg) scale(${scale})` };
+        });
+        await thing.animate(frames, { duration: 1250, delay, easing: "cubic-bezier(.3, .2, .6, .9)", fill: "backwards" }).finished;
+        thing.remove();
+      };
+      const star = document.querySelector(".slots svg");
+      for (let index = 1; index <= 6; index += 1) {
+        const clear = 1 - index / 8;
+        send(star, "wake", index * 65, (way) => ({ opacity: way > 0.06 && way < 0.92 ? clear : 0, scale: clear, angle: index * 24 }));
+      }
+      await send(button.querySelector("svg"), "letter", 0, (way) => ({
+        opacity: Math.min(1, way * 12, (1 - way) * 16),
+        scale: Math.min(1, 0.6 + way * 4, 1.9 - way * 1.6),
+        angle: way * 6 - 10,
+      }));
+    };
+
+    let flying = false;
+    /** The button is under the mouse, or has the keyboard. */
+    let pointed = false;
+    const react = () => (pointed || flying ? pose("cheering") : pose("waving", { hop: false }));
+    for (const [event, now] of [["pointerenter", true], ["focus", true], ["pointerleave", false], ["blur", false]]) {
+      button.addEventListener(event, () => {
+        pointed = now;
+        react();
+      });
+    }
+    button.addEventListener("click", async () => {
+      if (flying) return;
+      flying = true;
+      // The e-mail may open over the page: the letter waits until the page is in sight again.
+      await wait(400);
+      while (document.hidden || !document.hasFocus()) await wait(300);
+      react();
+      if (!still.matches) await fly();
+      missing.classList.add("is-on");
+      flame.classList.add("is-lit");
+      await wait(1400);
+      flying = false;
+      react();
+    });
+
+    const address = closing.querySelector(".address span");
+    const copier = closing.querySelector(".address button");
+    let copied;
+    copier.hidden = false;
+    copier.parentElement.ariaLive = "polite";
+    copier.addEventListener("click", async () => {
+      const selection = getSelection();
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+      } catch {
+        // Where the page may not do it by itself: the browser's own copy, of the selected address.
+        selection.selectAllChildren(address);
+        if (!document.execCommand("copy")) return;
+        selection.removeAllRanges();
+      }
+      copier.classList.add("is-copied");
+      clearTimeout(copied);
+      copied = setTimeout(() => copier.classList.remove("is-copied"), 2000);
+    });
   };
 
   startHero();
